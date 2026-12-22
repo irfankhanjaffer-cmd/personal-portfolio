@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   background-color: #f4f2ed;
   color: #111111;
   overflow-x: clip;

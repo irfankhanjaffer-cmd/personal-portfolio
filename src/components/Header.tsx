@@ -7,33 +7,40 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, SITE_CONFIG } from "@/content/site";
 
 export function Header() {
-  const [activeId, setActiveId] = useState("work");
+  const [activeId, setActiveId] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateActive = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
 
-  useEffect(() => {
-    const els = NAV_ITEMS.map((i) => document.getElementById(i.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (!els.length) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -50% 0px", threshold: [0.1, 0.3] }
-    );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+      // Don't highlight any section while viewing the Hero at the top
+      if (y < 180) {
+        setActiveId("");
+        return;
+      }
+
+      const probe = y + window.innerHeight * 0.32;
+      let current = "";
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.offsetTop <= probe) {
+          current = item.id;
+        }
+      }
+      setActiveId(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   useEffect(() => {
@@ -47,18 +54,21 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-colors duration-200 ${
+        className={`fixed inset-x-0 top-0 z-50 h-[60px] w-full transition-colors duration-200 ${
           scrolled
-            ? "border-b border-[rgba(17,17,17,0.12)] bg-[#F4F2ED]/95 backdrop-blur-sm"
-            : "border-b border-transparent bg-[#F4F2ED]"
+            ? "border-b border-[rgba(17,17,17,0.12)] bg-[#F4F2ED]/95 backdrop-blur-md"
+            : "border-b border-[rgba(17,17,17,0.06)] bg-[#F4F2ED]"
         }`}
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-12 items-center px-5 py-4 sm:px-8 lg:px-12">
+        <div className="mx-auto grid h-full max-w-7xl grid-cols-12 items-center px-5 sm:px-8 lg:px-12">
           <a
             href="#hero"
-            className="col-span-6 inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:text-[#2F4BFF] md:col-span-3"
+            className="col-span-6 inline-flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:text-[#2F4BFF] md:col-span-3"
           >
-            <span className="inline-block h-2 w-2 rounded-full bg-[#2F4BFF]" aria-hidden="true" />
+            <span
+              className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#2F4BFF]"
+              aria-hidden="true"
+            />
             <span>{SITE_CONFIG.name}</span>
           </a>
 
@@ -73,7 +83,7 @@ export function Header() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                      className={`whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
                         isActive
                           ? "text-[#2F4BFF]"
                           : "text-[#66645F] hover:text-[#111111]"
@@ -90,7 +100,7 @@ export function Header() {
           <div className="col-span-6 flex items-center justify-end gap-3 md:col-span-3">
             <Link
               href={SITE_CONFIG.resumePageUrl}
-              className="hidden items-center gap-1 border-b border-[#111111] pb-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:border-[#2F4BFF] hover:text-[#2F4BFF] md:inline-flex"
+              className="hidden items-center gap-1 whitespace-nowrap border-b border-[#111111] pb-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:border-[#2F4BFF] hover:text-[#2F4BFF] md:inline-flex"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +139,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[57px] z-40 border-b border-[rgba(17,17,17,0.14)] bg-[#F4F2ED] px-5 pb-8 pt-6 shadow-sm md:hidden"
+            className="fixed inset-x-0 top-[60px] z-40 border-b border-[rgba(17,17,17,0.14)] bg-[#F4F2ED] px-5 pb-8 pt-6 shadow-sm md:hidden"
           >
             <ul className="divide-y divide-[rgba(17,17,17,0.12)]">
               {NAV_ITEMS.map((item, idx) => (

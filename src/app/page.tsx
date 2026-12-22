@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <IntroLoader />
       <Header />
-      <main id="main-content">
+      <main id="main-content" className="pt-[60px]">
         <HeroSection />
         <ProjectsSection />
         <AboutSection />
