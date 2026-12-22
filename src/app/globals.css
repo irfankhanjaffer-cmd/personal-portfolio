@@ -71,6 +71,11 @@ body {
   }
 }
 
+/* Prevent flash of intro loader on repeat visits or reduced motion */
+html[data-skip-intro="1"] .ik-intro-overlay {
+  display: none !important;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {

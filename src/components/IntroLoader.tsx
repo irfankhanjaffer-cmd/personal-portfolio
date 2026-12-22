@@ -6,25 +6,34 @@ import { AnimatePresence, motion } from "framer-motion";
 const STORAGE_KEY = "ik-editorial-intro-seen";
 
 export function IntroLoader() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
+    const alreadySkipped =
+      document.documentElement.dataset.skipIntro === "1" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (alreadySkipped) {
+      setVisible(false);
       return;
     }
 
-    setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 1400);
+    try {
+      sessionStorage.setItem(STORAGE_KEY, "1");
+    } catch {
+      // ignore storage restrictions
+    }
+
+    const timer = window.setTimeout(() => setVisible(false), 1350);
     return () => window.clearTimeout(timer);
   }, []);
 
-  const dismiss = () => setVisible(false);
+  const dismiss = () => {
+    document.documentElement.dataset.skipIntro = "1";
+    setVisible(false);
+  };
 
   // Clean dot coordinates forming the "IK" monogram
   const dots: [number, number][] = [
@@ -49,7 +58,7 @@ export function IntroLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
           onClick={dismiss}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F4F2ED]"
+          className="ik-intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F4F2ED]"
         >
           <svg
             viewBox="0 0 108 92"
@@ -83,7 +92,7 @@ export function IntroLoader() {
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.35 }}
+            transition={{ delay: 0.35, duration: 0.35 }}
             className="mt-5 font-mono text-[10px] uppercase tracking-[0.26em] text-[#66645F]"
           >
             Irfan Khan J · Portfolio

@@ -91,7 +91,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(sessionStorage.getItem("ik-editorial-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.skipIntro="1";}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-[#F4F2ED] text-[#111111] antialiased">
         <a
           href="#main-content"
