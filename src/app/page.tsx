@@ -1,3 +1,4 @@
+import { IntroLoader } from "@/components/IntroLoader";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -11,6 +12,7 @@ import { Footer } from "@/components/Footer";
 export default function HomePage() {
   return (
     <>
+      <IntroLoader />
       <Header />
       <main id="main-content">
         <HeroSection />
