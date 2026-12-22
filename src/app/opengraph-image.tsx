@@ -16,61 +16,45 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#07070A",
-          color: "#F4F1EA",
-          fontFamily: "sans-serif",
+          backgroundColor: "#F4F2ED",
+          color: "#111111",
+          fontFamily: "Georgia, serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "16px",
+            justifyContent: "space-between",
+            fontSize: "18px",
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: "#66645F",
+            fontFamily: "sans-serif",
           }}
         >
-          <div
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "9999px",
-              backgroundColor: "#FF5C39",
-              color: "#07070A",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 700,
-              fontSize: "20px",
-            }}
-          >
-            IK
-          </div>
-          <span
-            style={{
-              fontSize: "20px",
-              color: "#A3A1AD",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-            }}
-          >
-            Signal from Noise
-          </span>
+          <span>{SITE_CONFIG.roleTitle}</span>
+          <span style={{ color: "#2F4BFF" }}>IK</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
-              fontSize: "76px",
-              fontWeight: 700,
+              fontSize: "112px",
+              lineHeight: 0.92,
               letterSpacing: "-0.03em",
-              lineHeight: 1.0,
+              color: "#111111",
             }}
           >
             {SITE_CONFIG.name}
           </div>
-          <div style={{ fontSize: "28px", color: "#6EE7F9" }}>
-            {SITE_CONFIG.roleTitle}
-          </div>
-          <div style={{ fontSize: "24px", color: "#A3A1AD", maxWidth: "820px" }}>
+          <div
+            style={{
+              fontSize: "28px",
+              color: "#66645F",
+              fontFamily: "sans-serif",
+              maxWidth: "820px",
+            }}
+          >
             {SITE_CONFIG.heroLine}
           </div>
         </div>
@@ -79,10 +63,11 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            fontSize: "18px",
-            color: "#A3A1AD",
-            borderTop: "1px solid rgba(244,241,234,0.12)",
+            borderTop: "1px solid rgba(17,17,17,0.16)",
             paddingTop: "24px",
+            fontSize: "18px",
+            color: "#66645F",
+            fontFamily: "sans-serif",
           }}
         >
           <span>B.Tech AI &amp; Data Science · CGPA 8.28</span>

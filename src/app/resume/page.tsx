@@ -19,76 +19,66 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-[#07070A] px-4 py-10 text-[#F4F1EA] sm:px-6 print:bg-white print:p-0 print:text-[#111]">
+    <div className="min-h-screen bg-[#F4F2ED] px-4 py-10 text-[#111111] sm:px-6 print:bg-white print:p-0">
       <div className="no-print mx-auto mb-6 flex max-w-4xl flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#A3A1AD] transition-colors hover:text-[#F4F1EA]"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#66645F] transition-colors hover:text-[#111111]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Portfolio
         </Link>
-        <div className="flex items-center gap-3">
-          <span className="hidden font-mono text-[11px] text-[#A3A1AD] sm:inline">
-            Public copy · Phone omitted
+        <div className="flex items-center gap-4">
+          <span className="hidden font-mono text-[11px] uppercase tracking-wider text-[#66645F] sm:inline">
+            Public copy · No phone number
           </span>
           <PrintButton />
         </div>
       </div>
 
-      <article className="mx-auto max-w-4xl rounded-3xl border border-[rgba(244,241,234,0.12)] bg-[#111119] p-8 shadow-2xl sm:p-12 print:max-w-none print:rounded-none print:border-0 print:bg-white print:p-0 print:shadow-none">
-        <header className="border-b border-[rgba(244,241,234,0.12)] pb-6 print:border-neutral-300">
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl print:text-black">
+      <article className="mx-auto max-w-4xl border border-[rgba(17,17,17,0.16)] bg-white p-8 sm:p-12 print:max-w-none print:border-0 print:p-0">
+        <header className="border-b border-[#111111] pb-5">
+          <h1 className="font-serif text-4xl font-normal tracking-tight text-[#111111] sm:text-5xl">
             {SITE_CONFIG.name}
           </h1>
-          <p className="mt-1.5 text-sm font-medium text-[#6EE7F9] print:text-neutral-700">
+          <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#2F4BFF] print:text-neutral-700">
             {SITE_CONFIG.roleTitle}
           </p>
-          <p className="mt-2 font-mono text-xs text-[#A3A1AD] print:text-neutral-600">
+          <p className="mt-2 font-mono text-xs text-[#66645F] print:text-neutral-700">
             {SITE_CONFIG.email} · {SITE_CONFIG.location} ·{" "}
-            <a
-              href={SITE_CONFIG.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
+            <a href={SITE_CONFIG.links.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
               LinkedIn
             </a>{" "}
             ·{" "}
-            <a
-              href={SITE_CONFIG.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
+            <a href={SITE_CONFIG.links.github} target="_blank" rel="noopener noreferrer" className="underline">
               GitHub
             </a>
           </p>
         </header>
 
         <section className="mt-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Summary
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#A3A1AD] print:text-neutral-800">
+          <p className="mt-2 text-sm leading-relaxed text-[#333]">
             {ABOUT_CONTENT.paragraphs[0]} {ABOUT_CONTENT.paragraphs[2]}
           </p>
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Education
           </h2>
-          <div className="mt-3 space-y-3">
+          <div className="mt-2.5 space-y-3 text-sm">
             {ABOUT_CONTENT.education.map((edu) => (
-              <div key={edu.degree} className="text-sm">
-                <div className="flex flex-wrap justify-between gap-2 font-semibold text-[#F4F1EA] print:text-black">
+              <div key={edu.degree}>
+                <div className="flex flex-wrap justify-between gap-2 font-semibold text-[#111111]">
                   <span>{edu.degree}</span>
-                  <span className="font-mono text-xs font-normal text-[#A3A1AD] print:text-neutral-600">
+                  <span className="font-mono text-xs font-normal text-[#66645F]">
                     {edu.period}
                   </span>
                 </div>
-                <p className="text-[#A3A1AD] print:text-neutral-700">
+                <p className="text-[#444]">
                   {edu.institution} · {edu.detail}
                 </p>
               </div>
@@ -97,40 +87,38 @@ export default function ResumePage() {
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Technical Skills
           </h2>
-          <div className="mt-3 space-y-2 text-sm">
+          <div className="mt-2.5 space-y-1.5 text-sm text-[#333]">
             {SKILL_CATEGORIES.map((cat) => (
-              <p key={cat.id} className="text-[#A3A1AD] print:text-neutral-800">
-                <strong className="text-[#F4F1EA] print:text-black">
-                  {cat.label}:
-                </strong>{" "}
-                {cat.skills.join(", ")}
+              <p key={cat.id}>
+                <strong className="text-[#111111]">{cat.label}:</strong>{" "}
+                {cat.skills.map((s) => s.name).join(", ")}
               </p>
             ))}
           </div>
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Projects
           </h2>
-          <div className="mt-3 space-y-5">
+          <div className="mt-2.5 space-y-4 text-sm">
             {PROJECTS.map((proj) => (
-              <div key={proj.id} className="text-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-semibold text-[#F4F1EA] print:text-black">
+              <div key={proj.id}>
+                <div className="flex flex-wrap justify-between gap-2">
+                  <h3 className="font-semibold text-[#111111]">
                     {proj.title}{" "}
-                    <span className="font-mono text-xs font-normal text-[#A3A1AD] print:text-neutral-600">
+                    <span className="font-mono text-xs font-normal text-[#66645F]">
                       ({proj.status})
                     </span>
                   </h3>
-                  <span className="font-mono text-[11px] text-[#A3A1AD] print:text-neutral-600">
+                  <span className="font-mono text-[11px] text-[#66645F]">
                     {proj.tools.join(", ")}
                   </span>
                 </div>
-                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[#A3A1AD] print:text-neutral-800">
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-[#333]">
                   {proj.highlights.map((h) => (
                     <li key={h}>{h}</li>
                   ))}
@@ -141,21 +129,21 @@ export default function ResumePage() {
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Experience
           </h2>
-          <div className="mt-3 space-y-5">
+          <div className="mt-2.5 space-y-4 text-sm">
             {EXPERIENCE.map((exp) => (
-              <div key={exp.id} className="text-sm">
+              <div key={exp.id}>
                 <div className="flex flex-wrap justify-between gap-2">
-                  <h3 className="font-semibold text-[#F4F1EA] print:text-black">
+                  <h3 className="font-semibold text-[#111111]">
                     {exp.role} — {exp.organization}
                   </h3>
-                  <span className="font-mono text-xs text-[#A3A1AD] print:text-neutral-600">
+                  <span className="font-mono text-xs text-[#66645F]">
                     {exp.type} · {exp.period}
                   </span>
                 </div>
-                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[#A3A1AD] print:text-neutral-800">
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-[#333]">
                   {exp.summary.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
@@ -166,27 +154,25 @@ export default function ResumePage() {
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Certifications
           </h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#A3A1AD] print:text-neutral-800">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#333]">
             {CERTIFICATIONS.map((c) => (
               <li key={c.id}>
-                <strong className="text-[#F4F1EA] print:text-black">
-                  {c.title}
-                </strong>{" "}
-                — {c.issuer}
-                {c.badge ? `, ${c.badge}` : ""} ({c.date})
+                <strong className="text-[#111111]">{c.title}</strong> —{" "}
+                {c.issuer}
+                {c.distinction ? `, ${c.distinction}` : ""} ({c.date})
               </li>
             ))}
           </ul>
         </section>
 
         <section className="mt-7">
-          <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF5C39] print:text-black print:font-bold">
+          <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]">
             Languages
           </h2>
-          <p className="mt-2 text-sm text-[#A3A1AD] print:text-neutral-800">
+          <p className="mt-2 text-sm text-[#333]">
             {ABOUT_CONTENT.languages.map((l) => `${l.name} (${l.level})`).join(" · ")}
           </p>
         </section>

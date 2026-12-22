@@ -1,107 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #07070a;
-  --color-surface: #111119;
-  --color-surface-elevated: #171722;
-  --color-text: #f4f1ea;
-  --color-muted: #a3a1ad;
-  --color-coral: #ff5c39;
-  --color-iris: #7c5cff;
-  --color-aqua: #6ee7f9;
-  --color-border: rgba(244, 241, 234, 0.1);
-  --color-border-strong: rgba(244, 241, 234, 0.2);
+  --color-bg: #f4f2ed;
+  --color-surface: #ece9e2;
+  --color-ink: #111111;
+  --color-muted: #66645f;
+  --color-accent: #2f4bff;
+  --color-rule: rgba(17, 17, 17, 0.14);
 
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  background-color: #07070a;
-  color: #f4f1ea;
-  --bg: #07070a;
-  --surface: #111119;
-  --text: #f4f1ea;
-  --muted: #a3a1ad;
-  --coral: #ff5c39;
-  --iris: #7c5cff;
-  --aqua: #6ee7f9;
+  color-scheme: light;
+  --bg: #f4f2ed;
+  --surface: #ece9e2;
+  --ink: #111111;
+  --muted: #66645f;
+  --accent: #2f4bff;
+  --rule: rgba(17, 17, 17, 0.14);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #07070a;
-  color: #f4f1ea;
+  background-color: #f4f2ed;
+  color: #111111;
   overflow-x: clip;
 }
 
 body {
-  background-color: #07070a;
-  color: #f4f1ea;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: #f4f2ed;
+  color: #111111;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Editorial typography defaults */
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+.font-serif {
+  font-family: var(--font-instrument-serif), Georgia, serif;
 }
 
 .font-mono {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Accessible focus ring */
+/* Accessible visible focus */
 :focus-visible {
-  outline: 2px solid #ff5c39;
+  outline: 2px solid #2f4bff;
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
-/* Subtle architectural noise texture */
-.signal-grain {
-  background-image: radial-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 0);
-  background-size: 32px 32px;
-}
-
-/* Glass dock surface */
-.glass-dock {
-  background: rgba(17, 17, 25, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(244, 241, 234, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-}
-
-/* Smooth hairline divider */
-.hairline {
-  border-color: rgba(244, 241, 234, 0.1);
-}
-
-/* Custom selection */
 ::selection {
-  background: rgba(255, 92, 57, 0.28);
-  color: #f4f1ea;
+  background: rgba(47, 75, 255, 0.18);
+  color: #111111;
 }
 
-/* Hide scrollbars cleanly inside horizontal pills if any */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Print styles for /resume page */
+/* Print styles for /resume */
 @media print {
   html,
   body {
@@ -113,7 +71,7 @@ h4,
   }
 }
 
-/* Respect reduced motion globally */
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

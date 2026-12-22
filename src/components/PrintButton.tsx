@@ -7,7 +7,7 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="inline-flex items-center gap-2 rounded-full bg-[#FF5C39] px-5 py-2.5 text-sm font-semibold text-[#07070A] transition-colors hover:bg-[#ff7152]"
+      className="inline-flex items-center gap-2 bg-[#111111] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F4F2ED] transition-colors hover:bg-[#2F4BFF]"
     >
       <Printer className="h-4 w-4" aria-hidden="true" />
       Print / Save as PDF
