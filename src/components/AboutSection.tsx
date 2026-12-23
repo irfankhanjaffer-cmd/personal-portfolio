@@ -5,7 +5,7 @@ import { Tilt3DCard } from "./Tilt3DCard";
 
 export function AboutSection() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <section id="about" className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-16">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#0F766E]">
@@ -51,7 +51,7 @@ export function AboutSection() {
         </div>
       </div>
 
-      <EditorialRule className="mt-14" />
+      <EditorialRule className="mt-8 sm:mt-14" />
     </section>
   );
 }

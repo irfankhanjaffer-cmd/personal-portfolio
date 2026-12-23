@@ -68,11 +68,10 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[62px] w-full pt-[env(safe-area-inset-top)] transition-all duration-200 ${
-          scrolled || menuOpen
-            ? "border-b border-[rgba(15,23,42,0.08)] bg-[#F7F8FA]/92 backdrop-blur-xl"
-            : "border-b border-transparent bg-[#F7F8FA]/75 backdrop-blur-md"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 h-[62px] w-full pt-[env(safe-area-inset-top)] transition-all duration-200 ${scrolled || menuOpen
+          ? "border-b border-[rgba(15,23,42,0.08)] bg-[#F7F8FA]/92 backdrop-blur-xl"
+          : "border-b border-transparent bg-[#F7F8FA]/75 backdrop-blur-md"
+          }`}
       >
         <div className="mx-auto grid h-full max-w-6xl grid-cols-12 items-center px-5 sm:px-8">
           <a
@@ -96,9 +95,8 @@ export function Header() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className={`relative block whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
-                        isActive ? "text-white" : "text-[#475569] hover:text-[#0F172A]"
-                      }`}
+                      className={`relative block whitespace-nowrap rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${isActive ? "text-white" : "text-[#475569] hover:text-[#0F172A]"
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -159,9 +157,8 @@ export function Header() {
                     ref={idx === 0 ? firstMenuLinkRef : undefined}
                     href={`#${item.id}`}
                     onClick={() => setMenuOpen(false)}
-                    className={`glass-panel flex min-h-[58px] items-center justify-between rounded-2xl px-5 py-3.5 ${
-                      activeId === item.id ? "border-[#3B5BDB]" : ""
-                    }`}
+                    className={`glass-panel flex min-h-[58px] items-center justify-between rounded-2xl px-5 py-3.5 ${activeId === item.id ? "border-[#3B5BDB]" : ""
+                      }`}
                   >
                     <span className="font-display text-2xl font-semibold text-[#0F172A]">
                       {item.label}

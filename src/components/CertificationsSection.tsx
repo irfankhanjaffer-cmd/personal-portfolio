@@ -36,7 +36,7 @@ export function CertificationsSection() {
         ))}
       </div>
 
-      <EditorialRule className="mt-14" />
+      <EditorialRule className="mt-8 sm:mt-14" />
     </section>
   );
 }

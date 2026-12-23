@@ -15,7 +15,7 @@ export function SkillsSection() {
   const highlightedIds = new Set(activeSkill?.projects ?? []);
 
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <section id="skills" className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-16">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#3B5BDB]">
@@ -50,11 +50,10 @@ export function SkillsSection() {
                       onMouseEnter={() => setActiveSkill(skill)}
                       onFocus={() => setActiveSkill(skill)}
                       onClick={() => setActiveSkill(isSelected ? null : skill)}
-                      className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-colors ${
-                        isSelected
-                          ? "border-[#3B5BDB] bg-[#3B5BDB] text-white"
-                          : "border-[rgba(15,23,42,0.1)] bg-[#F7F8FA] text-[#0F172A] hover:border-[#3B5BDB]"
-                      }`}
+                      className={`inline-flex min-h-[42px] items-center rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-colors ${isSelected
+                        ? "border-[#3B5BDB] bg-[#3B5BDB] text-white"
+                        : "border-[rgba(15,23,42,0.1)] bg-[#F7F8FA] text-[#0F172A] hover:border-[#3B5BDB]"
+                        }`}
                     >
                       {skill.name}
                     </button>
@@ -73,11 +72,10 @@ export function SkillsSection() {
             <a
               key={project.id}
               href={`#project-${project.id}`}
-              className={`flex min-h-[58px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors ${
-                highlighted
-                  ? "border-[#3B5BDB] bg-[#E0E7FF]/60 font-semibold text-[#1E3A8A]"
-                  : "border-[rgba(15,23,42,0.08)] bg-white text-[#0F172A] hover:border-[#3B5BDB]"
-              }`}
+              className={`flex min-h-[58px] items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors ${highlighted
+                ? "border-[#3B5BDB] bg-[#E0E7FF]/60 font-semibold text-[#1E3A8A]"
+                : "border-[rgba(15,23,42,0.08)] bg-white text-[#0F172A] hover:border-[#3B5BDB]"
+                }`}
             >
               <span className="truncate">
                 {highlighted ? `${activeSkill?.name} → ` : ""}
@@ -89,7 +87,7 @@ export function SkillsSection() {
         })}
       </div>
 
-      <EditorialRule className="mt-14" />
+      <EditorialRule className="mt-8 sm:mt-14" />
     </section>
   );
 }

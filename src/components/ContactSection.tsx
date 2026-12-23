@@ -46,21 +46,21 @@ export function ContactSection() {
     try {
       const res = formspreeEndpoint
         ? await fetch(formspreeEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
-          })
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+        })
         : await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: web3formsKey,
-              name: name.trim(),
-              email: email.trim(),
-              message: message.trim(),
-              subject: `Portfolio Inquiry from ${name.trim()}`,
-            }),
-          });
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            subject: `Portfolio Inquiry from ${name.trim()}`,
+          }),
+        });
       if (!res.ok) throw new Error("Failed");
       setStatus("success");
       setFeedback("Message sent. Thank you for reaching out.");
@@ -74,8 +74,8 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <section id="contact" className="mx-auto max-w-6xl px-5 pb-6 pt-8 sm:px-8 sm:pb-12 sm:pt-10">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#3B5BDB]">
             Contact
@@ -118,7 +118,7 @@ export function ContactSection() {
         </div>
 
         <div className="lg:col-span-7">
-          <form onSubmit={handleSubmit} noValidate className="glass-panel rounded-3xl p-5 sm:p-7">
+          <form onSubmit={handleSubmit} noValidate className="glass-panel rounded-3xl p-4 sm:p-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="lt-name" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#475569]">
@@ -159,11 +159,10 @@ export function ContactSection() {
             {feedback && (
               <div
                 role="status" aria-live="polite"
-                className={`mt-4 flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-sm ${
-                  status === "success"
-                    ? "border-[#0F766E]/30 bg-[#CCFBF1]/60 text-[#0F766E]"
-                    : "border-[#3B5BDB]/30 bg-[#E0E7FF]/50 text-[#1E3A8A]"
-                }`}
+                className={`mt-4 flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-sm ${status === "success"
+                  ? "border-[#0F766E]/30 bg-[#CCFBF1]/60 text-[#0F766E]"
+                  : "border-[#3B5BDB]/30 bg-[#E0E7FF]/50 text-[#1E3A8A]"
+                  }`}
               >
                 {status === "success" ? (
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />

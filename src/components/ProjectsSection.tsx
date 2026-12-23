@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { PROJECTS, type Project } from "@/content/site";
 import { EditorialRule } from "./EditorialRule";
 import { Tilt3DCard } from "./Tilt3DCard";
@@ -12,34 +12,101 @@ import {
 } from "./ProjectIllustrations";
 
 function MobileVerticalFlow({ project }: { project: Project }) {
+  const isMindTwin = project.id === "mindtwin";
   return (
-    <div className="bg-[#F1F5F9] p-3.5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#475569]">
-        {project.id === "ecommerce-pipeline"
-          ? "Pipeline Overview"
-          : "Planned Scope · In Progress"}
-      </p>
+    <div className="relative overflow-hidden bg-[#F1F5F9] p-3.5">
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#475569]">
+          {isMindTwin ? "AI Digital Twin · Live Flow" : "Pipeline · Live Flow"}
+        </p>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-[#3B5BDB]">
+          <motion.span
+            aria-hidden="true"
+            animate={{ opacity: [0.35, 1, 0.35], scale: [0.9, 1.2, 0.9] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="h-1.5 w-1.5 rounded-full bg-[#3B5BDB]"
+          />
+          Active
+        </span>
+      </div>
+
       <div className="mt-2.5 flex flex-col">
-        {project.architectureStages.map((stage, idx) => (
-          <div key={stage.id} className="flex flex-col items-stretch">
-            <div className="rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold text-[#3B5BDB]">
-                  0{idx + 1}
-                </span>
-                <span className="text-xs font-semibold text-[#0F172A]">
-                  {stage.label}
-                </span>
-              </div>
-              <p className="mt-0.5 text-[11px] leading-snug text-[#64748B]">{stage.detail}</p>
+        {project.architectureStages.map((stage, idx) => {
+          const accent = idx % 2 === 0 ? "#3B5BDB" : "#0F766E";
+          return (
+            <div key={stage.id} className="flex flex-col items-stretch">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.35, delay: idx * 0.08 }}
+                className="relative overflow-hidden rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2"
+              >
+                {/* Animated subtle shimmer progress bar at bottom of each stage */}
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ x: ["-100%", "100%"] }}
+                  transition={{
+                    duration: 2.2,
+                    delay: idx * 0.45,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] w-1/2 opacity-80"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
+                  }}
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold"
+                    style={{ color: accent }}
+                  >
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ scale: [1, 1.35, 1], opacity: [0.6, 1, 0.6] }}
+                      transition={{
+                        duration: 1.8,
+                        delay: idx * 0.35,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: accent }}
+                    />
+                    0{idx + 1}
+                  </span>
+                  <span className="text-xs font-semibold text-[#0F172A]">
+                    {stage.label}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] leading-snug text-[#64748B]">
+                  {stage.detail}
+                </p>
+              </motion.div>
+
+              {idx < project.architectureStages.length - 1 && (
+                <div
+                  className="relative flex h-4 items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <div className="h-full w-[1.5px] bg-[#CBD5E1]" />
+                  <motion.span
+                    animate={{ y: [-6, 6], opacity: [0, 1, 0] }}
+                    transition={{
+                      duration: 1.1,
+                      delay: idx * 0.3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="absolute h-2 w-2 rounded-full"
+                    style={{ backgroundColor: accent }}
+                  />
+                </div>
+              )}
             </div>
-            {idx < project.architectureStages.length - 1 && (
-              <div className="flex justify-center py-0.5" aria-hidden="true">
-                <ArrowDown className="h-3 w-3 text-[#3B5BDB]" />
-              </div>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -112,7 +179,7 @@ export function ProjectsSection() {
   }, [selected]);
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+    <section id="work" className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-20">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#3B5BDB]">
@@ -148,11 +215,10 @@ export function ProjectsSection() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                      project.status === "In progress"
-                        ? "bg-[#E0E7FF] text-[#3B5BDB]"
-                        : "bg-[#CCFBF1] text-[#0F766E]"
-                    }`}
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${project.status === "In progress"
+                      ? "bg-[#E0E7FF] text-[#3B5BDB]"
+                      : "bg-[#CCFBF1] text-[#0F766E]"
+                      }`}
                   >
                     {project.status}
                   </span>
@@ -333,7 +399,7 @@ export function ProjectsSection() {
         )}
       </AnimatePresence>
 
-      <EditorialRule className="mt-16" />
+      <EditorialRule className="mt-10 sm:mt-16" />
     </section>
   );
 }
