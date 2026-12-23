@@ -101,7 +101,7 @@ export function IntroLoader() {
           <button
             type="button"
             onClick={dismiss}
-            className="mt-8 border-b border-[rgba(17,17,17,0.3)] pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#66645F] transition-colors hover:border-[#2F4BFF] hover:text-[#2F4BFF]"
+            className="mt-8 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border-b border-[rgba(17,17,17,0.3)] px-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#66645F] transition-colors hover:border-[#2F4BFF] hover:text-[#2F4BFF]"
           >
             Skip intro
           </button>

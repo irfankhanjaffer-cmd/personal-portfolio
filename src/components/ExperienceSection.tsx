@@ -48,9 +48,9 @@ export function ExperienceSection() {
               )}
             </div>
 
-            <div className="lg:col-span-9">
+            <div className="min-w-0 lg:col-span-9">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-3xl font-normal text-[#111111]">
+                <h3 className="break-words font-serif text-3xl font-normal text-[#111111]">
                   {item.role}
                 </h3>
                 {item.url && (

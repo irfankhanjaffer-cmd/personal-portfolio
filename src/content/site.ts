@@ -9,7 +9,7 @@ export type SkillItem = {
 };
 
 export type SkillCategory = {
-  id: "programming" | "data" | "tools" | "strengths";
+  id: "programming" | "data" | "ai-app" | "tools";
   label: string;
   skills: SkillItem[];
 };
@@ -85,7 +85,9 @@ export const SITE_CONFIG = {
       "https://github.com/irfankhanjaffer-cmd/E-Commerce-Pipeline-Python-SQL-PowerBI",
   },
   resumePageUrl: "/resume",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://irfankhan.vercel.app",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://personal-portfolio-eta-cyan-95.vercel.app",
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -195,27 +197,37 @@ export const ABOUT_CONTENT = {
   ],
 };
 
-// Strictly from the Technical Skills section of the resume. No percentage bars.
+// Strictly from the Technical Skills section of the updated resume. No percentage bars.
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "programming",
-    label: "Programming & Databases",
+    label: "Programming and Databases",
     skills: [
       { name: "Python", projects: ["ecommerce-pipeline", "mindtwin"] },
       { name: "SQL", projects: ["ecommerce-pipeline"] },
       { name: "PostgreSQL", projects: ["ecommerce-pipeline"] },
+      { name: "SQLite", projects: ["mindtwin"] },
     ],
   },
   {
     id: "data",
-    label: "Data & Analysis",
+    label: "Data Analysis",
     skills: [
       { name: "Pandas", projects: ["ecommerce-pipeline"] },
       { name: "NumPy", projects: ["ecommerce-pipeline"] },
       { name: "Matplotlib", projects: ["ecommerce-pipeline"] },
       { name: "Data Cleaning", projects: ["ecommerce-pipeline"] },
       { name: "Feature Engineering", projects: ["ecommerce-pipeline", "mindtwin"] },
-      { name: "Exploratory Data Analysis", projects: ["ecommerce-pipeline"] },
+      { name: "Exploratory Data Analysis (EDA)", projects: ["ecommerce-pipeline"] },
+    ],
+  },
+  {
+    id: "ai-app",
+    label: "AI and Application Development",
+    skills: [
+      { name: "Machine Learning", projects: ["mindtwin"] },
+      { name: "Flutter", projects: ["mindtwin"] },
+      { name: "Firebase", projects: ["mindtwin"] },
     ],
   },
   {
@@ -224,18 +236,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "Power BI", projects: ["ecommerce-pipeline"] },
       { name: "GitHub", projects: ["ecommerce-pipeline", "mindtwin"] },
-    ],
-  },
-  {
-    id: "strengths",
-    label: "Strengths",
-    skills: [
-      { name: "Analytical Thinking", projects: ["ecommerce-pipeline", "mindtwin"] },
-      { name: "Insight Generation", projects: ["ecommerce-pipeline"] },
-      {
-        name: "Data-Driven Decision Making",
-        projects: ["ecommerce-pipeline", "mindtwin"],
-      },
     ],
   },
 ];

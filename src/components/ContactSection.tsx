@@ -125,20 +125,20 @@ export function ContactSection() {
                   href={link.href}
                   target={link.ext ? "_blank" : undefined}
                   rel={link.ext ? "noopener noreferrer" : undefined}
-                  className="flex items-center justify-between py-3.5 text-sm text-[#111111] transition-colors hover:text-[#2F4BFF]"
+                  className="flex min-h-[48px] items-center justify-between gap-3 py-3 text-base text-[#111111] transition-colors hover:text-[#2F4BFF] sm:text-sm"
                 >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#66645F]" aria-hidden="true" />
+                  <span className="break-all">{link.label}</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#66645F]" aria-hidden="true" />
                 </a>
               </li>
             ))}
             <li>
               <Link
                 href={SITE_CONFIG.resumePageUrl}
-                className="flex items-center justify-between py-3.5 text-sm text-[#111111] transition-colors hover:text-[#2F4BFF]"
+                className="flex min-h-[48px] items-center justify-between gap-3 py-3 text-base text-[#111111] transition-colors hover:text-[#2F4BFF] sm:text-sm"
               >
                 <span>Public Resume (without phone number)</span>
-                <ArrowUpRight className="h-4 w-4 text-[#66645F]" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#66645F]" aria-hidden="true" />
               </Link>
             </li>
           </ul>
@@ -155,12 +155,14 @@ export function ContactSection() {
               </label>
               <input
                 id="ed-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="mt-2 w-full border-b border-[rgba(17,17,17,0.28)] bg-transparent py-3 text-base text-[#111111] placeholder:text-[#66645F]/60 focus:border-[#2F4BFF] focus:outline-none"
+                className="mt-2 min-h-[48px] w-full border-b border-[rgba(17,17,17,0.28)] bg-transparent py-3 text-base text-[#111111] placeholder:text-[#66645F]/60 focus:border-[#2F4BFF] focus:outline-none"
               />
             </div>
 
@@ -173,12 +175,15 @@ export function ContactSection() {
               </label>
               <input
                 id="ed-email"
+                name="email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="mt-2 w-full border-b border-[rgba(17,17,17,0.28)] bg-transparent py-3 text-base text-[#111111] placeholder:text-[#66645F]/60 focus:border-[#2F4BFF] focus:outline-none"
+                className="mt-2 min-h-[48px] w-full border-b border-[rgba(17,17,17,0.28)] bg-transparent py-3 text-base text-[#111111] placeholder:text-[#66645F]/60 focus:border-[#2F4BFF] focus:outline-none"
               />
             </div>
 
@@ -191,6 +196,7 @@ export function ContactSection() {
               </label>
               <textarea
                 id="ed-message"
+                name="message"
                 rows={4}
                 required
                 value={message}

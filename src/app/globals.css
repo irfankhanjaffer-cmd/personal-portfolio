@@ -35,6 +35,7 @@ body {
   background-color: #f4f2ed;
   color: #111111;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

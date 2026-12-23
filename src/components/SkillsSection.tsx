@@ -49,19 +49,20 @@ export function SkillsSection() {
               {category.label}
             </h3>
 
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 lg:col-span-8">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:col-span-8">
               {category.skills.map((skill) => {
                 const isSelected = activeSkill?.name === skill.name;
                 return (
                   <li key={skill.name}>
                     <button
                       type="button"
+                      aria-pressed={isSelected}
                       onMouseEnter={() => setActiveSkill(skill)}
                       onFocus={() => setActiveSkill(skill)}
                       onClick={() =>
                         setActiveSkill(isSelected ? null : skill)
                       }
-                      className={`font-serif text-2xl transition-colors duration-200 sm:text-3xl ${
+                      className={`inline-flex min-h-[44px] items-center font-serif text-2xl transition-colors duration-200 sm:text-3xl ${
                         isSelected
                           ? "text-[#2F4BFF] underline decoration-[#2F4BFF] underline-offset-4"
                           : "text-[#111111] hover:text-[#2F4BFF]"

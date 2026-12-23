@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -10,13 +10,14 @@ export function Header() {
   const [activeId, setActiveId] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const updateActive = () => {
       const y = window.scrollY;
       setScrolled(y > 16);
 
-      // Don't highlight any section while viewing the Hero at the top
       if (y < 180) {
         setActiveId("");
         return;
@@ -43,19 +44,42 @@ export function Header() {
     };
   }, []);
 
+  // Lock background scroll & manage focus when full-screen mobile menu opens/closes
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+      const t = window.setTimeout(() => {
+        firstMenuLinkRef.current?.focus();
+      }, 60);
+      return () => {
+        window.clearTimeout(t);
+        document.body.style.overflow = "";
+      };
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    window.setTimeout(() => {
+      menuButtonRef.current?.focus();
+    }, 10);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape" && menuOpen) closeMenu();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [menuOpen]);
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[60px] w-full transition-colors duration-200 ${
-          scrolled
+        className={`fixed inset-x-0 top-0 z-50 h-[60px] w-full pt-[env(safe-area-inset-top)] transition-colors duration-200 ${
+          scrolled || menuOpen
             ? "border-b border-[rgba(17,17,17,0.12)] bg-[#F4F2ED]/95 backdrop-blur-md"
             : "border-b border-[rgba(17,17,17,0.06)] bg-[#F4F2ED]"
         }`}
@@ -63,7 +87,8 @@ export function Header() {
         <div className="mx-auto grid h-full max-w-7xl grid-cols-12 items-center px-5 sm:px-8 lg:px-12">
           <a
             href="#hero"
-            className="col-span-6 inline-flex items-center gap-2.5 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:text-[#2F4BFF] md:col-span-3"
+            onClick={() => menuOpen && setMenuOpen(false)}
+            className="col-span-7 inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:text-[#2F4BFF] md:col-span-3"
           >
             <span
               className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#2F4BFF]"
@@ -97,7 +122,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="col-span-6 flex items-center justify-end gap-3 md:col-span-3">
+          <div className="col-span-5 flex items-center justify-end gap-3 md:col-span-3">
             <Link
               href={SITE_CONFIG.resumePageUrl}
               className="hidden items-center gap-1 whitespace-nowrap border-b border-[#111111] pb-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:border-[#2F4BFF] hover:text-[#2F4BFF] md:inline-flex"
@@ -107,20 +132,21 @@ export function Header() {
             </Link>
 
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setMenuOpen((o) => !o)}
+              onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
               aria-expanded={menuOpen}
               aria-controls="mobile-editorial-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] md:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] md:hidden"
             >
               {menuOpen ? (
                 <>
-                  Close <X className="h-4 w-4" />
+                  Close <X className="h-4 w-4" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  Menu <Menu className="h-4 w-4" />
+                  Menu <Menu className="h-4 w-4" aria-hidden="true" />
                 </>
               )}
             </button>
@@ -135,38 +161,47 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-[60px] z-40 border-b border-[rgba(17,17,17,0.14)] bg-[#F4F2ED] px-5 pb-8 pt-6 shadow-sm md:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 top-[60px] z-40 flex h-[calc(100dvh-60px)] flex-col justify-between overflow-y-auto bg-[#F4F2ED] px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-6 md:hidden"
           >
-            <ul className="divide-y divide-[rgba(17,17,17,0.12)]">
+            <ul className="divide-y divide-[rgba(17,17,17,0.14)] border-y border-[rgba(17,17,17,0.14)]">
               {NAV_ITEMS.map((item, idx) => (
                 <li key={item.id}>
                   <a
+                    ref={idx === 0 ? firstMenuLinkRef : undefined}
                     href={`#${item.id}`}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-baseline justify-between py-4"
+                    className={`flex min-h-[60px] items-baseline justify-between py-4 transition-colors ${
+                      activeId === item.id ? "text-[#2F4BFF]" : "text-[#111111]"
+                    }`}
                   >
-                    <span className="font-serif text-3xl text-[#111111]">
+                    <span className="font-serif text-4xl leading-none">
                       {item.label}
                     </span>
-                    <span className="font-mono text-[11px] text-[#66645F]">
+                    <span className="font-mono text-xs text-[#66645F]">
                       0{idx + 1}
                     </span>
                   </a>
                 </li>
               ))}
             </ul>
-            <Link
-              href={SITE_CONFIG.resumePageUrl}
-              onClick={() => setMenuOpen(false)}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#111111] px-5 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F2ED] transition-colors hover:bg-[#2F4BFF]"
-            >
-              View Public Resume
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+
+            <div className="mt-8 space-y-4">
+              <Link
+                href={SITE_CONFIG.resumePageUrl}
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 bg-[#111111] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F2ED] transition-colors hover:bg-[#2F4BFF]"
+              >
+                Open Public Resume
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <p className="text-center font-mono text-[11px] text-[#66645F]">
+                {SITE_CONFIG.email}
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
