@@ -1,66 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { PROJECTS, type Project } from "@/content/site";
 import { EditorialRule } from "./EditorialRule";
-import { LineReveal } from "./LineReveal";
 import { Tilt3DCard } from "./Tilt3DCard";
 import {
   EcommercePipelineIllustration,
   MindTwinIllustration,
 } from "./ProjectIllustrations";
 
-const STAGE_COLORS = ["#FF4D7D", "#00E5FF", "#9B5CFF", "#10F0A4"];
-
 function MobileVerticalFlow({ project }: { project: Project }) {
   return (
-    <div className="bg-[#090B1A] p-5">
-      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A2A7C8]">
+    <div className="bg-[#F1F5F9] p-4">
+      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#475569]">
         {project.id === "ecommerce-pipeline"
-          ? "Live Pipeline · Mobile View"
-          : "AI Digital Twin · Planned Scope"}
+          ? "Pipeline Overview"
+          : "Planned Scope · In Progress"}
       </p>
-      <div className="mt-4 flex flex-col">
-        {project.architectureStages.map((stage, idx) => {
-          const color = STAGE_COLORS[idx % STAGE_COLORS.length];
-          return (
-            <div key={stage.id} className="flex flex-col items-stretch">
-              <div
-                className="rounded-xl border bg-[#10132A] px-4 py-3"
-                style={{ borderColor: `${color}66` }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px]" style={{ color }}>
-                    0{idx + 1}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#A2A7C8]">
-                    {project.status === "In progress" && idx >= 2
-                      ? "Planned"
-                      : "Active"}
-                  </span>
-                </div>
-                <p className="mt-1 font-display text-sm font-semibold text-[#F5F6FF]">
+      <div className="mt-3 flex flex-col">
+        {project.architectureStages.map((stage, idx) => (
+          <div key={stage.id} className="flex flex-col items-stretch">
+            <div className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10px] font-semibold text-[#3B5BDB]">
+                  0{idx + 1}
+                </span>
+                <span className="text-xs font-semibold text-[#0F172A]">
                   {stage.label}
-                </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#A2A7C8]">
-                  {stage.detail}
-                </p>
+                </span>
               </div>
-              {idx < project.architectureStages.length - 1 && (
-                <div className="flex justify-center py-1.5" aria-hidden="true">
-                  <ArrowDown className="h-3.5 w-3.5" style={{ color }} />
-                </div>
-              )}
+              <p className="mt-0.5 text-xs text-[#64748B]">{stage.detail}</p>
             </div>
-          );
-        })}
+            {idx < project.architectureStages.length - 1 && (
+              <div className="flex justify-center py-1" aria-hidden="true">
+                <ArrowDown className="h-3.5 w-3.5 text-[#3B5BDB]" />
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -68,36 +47,16 @@ function MobileVerticalFlow({ project }: { project: Project }) {
 
 function ProjectVisual({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [-10, 10]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [-8, 8]);
 
   return (
-    <div
-      ref={ref}
-      className="overflow-hidden rounded-2xl border border-[rgba(162,167,200,0.18)] bg-[#090B1A]"
-    >
+    <div ref={ref} className="overflow-hidden rounded-2xl border border-[rgba(15,23,42,0.08)] bg-[#F1F5F9]">
       <div className="sm:hidden">
         <MobileVerticalFlow project={project} />
       </div>
-
-      <motion.div
-        initial={{ clipPath: "inset(0 0 100% 0)" }}
-        whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        style={{ y }}
-        className="hidden aspect-[16/10] w-full will-change-transform sm:block"
-      >
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            className="h-full w-full object-cover"
-          />
-        ) : project.id === "ecommerce-pipeline" ? (
+      <motion.div style={{ y }} className="hidden aspect-[16/10] w-full will-change-transform sm:block">
+        {project.id === "ecommerce-pipeline" ? (
           <EcommercePipelineIllustration />
         ) : (
           <MindTwinIllustration />
@@ -109,27 +68,11 @@ function ProjectVisual({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [canHover, setCanHover] = useState(false);
-  const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
-
-  useEffect(() => {
-    setCanHover(
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    );
-  }, []);
 
   const openCaseStudy = (project: Project) => {
     setSelected(project);
     try {
-      window.history.pushState(
-        { caseStudy: project.id },
-        "",
-        `#case-${project.id}`
-      );
+      window.history.pushState({ caseStudy: project.id }, "", `#case-${project.id}`);
     } catch {
       // ignore
     }
@@ -169,194 +112,135 @@ export function ProjectsSection() {
   }, [selected]);
 
   return (
-    <section
-      id="work"
-      className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28 lg:px-12"
-    >
-      <AnimatePresence>
-        {canHover && cursor.active && (
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.7 }}
-            transition={{ duration: 0.16 }}
-            style={{ left: cursor.x, top: cursor.y }}
-            className="pointer-events-none fixed z-[90] hidden -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#9B5CFF] px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#060711] shadow-[0_0_20px_rgba(0,229,255,0.4)] lg:block"
-          >
-            Explore
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-        <div className="min-w-0 lg:col-span-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00E5FF]">
-            01 / Selected Work
+    <section id="work" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#3B5BDB]">
+            Selected Work
           </p>
-          <LineReveal
-            lines={["Projects built to turn", "data into signal."]}
-            className="mt-3 font-display text-[clamp(2.2rem,5.5vw,4.2rem)] font-bold leading-[1.0] tracking-[-0.03em] text-[#F5F6FF]"
-          />
+          <h2 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.025em] text-[#0F172A] sm:text-4xl">
+            Projects
+          </h2>
         </div>
-        <div className="lg:col-span-4 lg:text-right">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A2A7C8]">
-            2 Case Studies · Interactive 3D Cards
-          </p>
-        </div>
+        <p className="text-sm text-[#475569]">Tap any card for the full case study.</p>
       </div>
 
-      <div className="mt-14 space-y-12 sm:space-y-16">
-        {PROJECTS.map((project, idx) => {
-          const reversed = idx % 2 === 1;
-          const accent = idx === 0 ? "#00E5FF" : "#9B5CFF";
-          const glow =
-            idx === 0 ? "rgba(0, 229, 255, 0.16)" : "rgba(155, 92, 255, 0.2)";
-
-          return (
-            <div key={project.id} id={`project-${project.id}`}>
-              <Tilt3DCard
-                glowColor={glow}
-                className="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10"
-              >
-                <motion.article
-                  layoutId={`spread-${project.id}`}
-                  className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10"
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {PROJECTS.map((project, idx) => (
+          <div key={project.id} id={`project-${project.id}`} className="flex">
+            <Tilt3DCard
+              glowColor={idx === 0 ? "rgba(59,91,219,0.12)" : "rgba(15,118,110,0.12)"}
+              maxTilt={5}
+              className="glass-panel flex w-full flex-col justify-between rounded-3xl p-5 sm:p-6"
+            >
+              <div>
+                <button
+                  type="button"
+                  onClick={() => openCaseStudy(project)}
+                  className="block w-full text-left"
                 >
-                  <div
-                    className={`min-w-0 cursor-pointer lg:col-span-7 ${
-                      reversed ? "lg:order-2" : ""
+                  <ProjectVisual project={project} />
+                </button>
+                <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">
+                  <span>{project.image ? "Screenshot" : "Illustration"}</span>
+                  <span>{project.year}</span>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                      project.status === "In progress"
+                        ? "bg-[#E0E7FF] text-[#3B5BDB]"
+                        : "bg-[#CCFBF1] text-[#0F766E]"
                     }`}
+                  >
+                    {project.status}
+                  </span>
+                </div>
+
+                <h3 className="mt-3 font-display text-xl font-bold leading-snug text-[#0F172A] sm:text-2xl">
+                  <button
+                    type="button"
                     onClick={() => openCaseStudy(project)}
-                    onMouseMove={(e) => {
-                      if (!canHover) return;
-                      setCursor({ x: e.clientX, y: e.clientY, active: true });
-                    }}
-                    onMouseLeave={() =>
-                      setCursor((prev) => ({ ...prev, active: false }))
-                    }
+                    className="text-left transition-colors hover:text-[#3B5BDB]"
                   >
-                    <ProjectVisual project={project} />
-                    <div className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A2A7C8]">
-                      <span>
-                        {project.image ? "Screenshot" : "Illustration"} · Fig.{" "}
-                        {project.index}
-                      </span>
-                      <span>{project.year}</span>
-                    </div>
-                  </div>
+                    {project.title}
+                  </button>
+                </h3>
 
-                  <div
-                    className={`flex min-w-0 flex-col items-start lg:col-span-5 ${
-                      reversed ? "lg:order-1" : ""
-                    }`}
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                  {project.summary}
+                </p>
+
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tools.slice(0, 5).map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded-md bg-[#F1F5F9] px-2.5 py-1 font-mono text-[11px] text-[#334155]"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[rgba(15,23,42,0.08)] pt-4">
+                <button
+                  type="button"
+                  onClick={() => openCaseStudy(project)}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#3B5BDB]"
+                >
+                  Case Study
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#475569] transition-colors hover:text-[#3B5BDB]"
                   >
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span
-                        className="rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em]"
-                        style={{
-                          color: accent,
-                          backgroundColor: `${accent}20`,
-                        }}
-                      >
-                        {project.status}
-                      </span>
-                      <span className="font-mono text-[11px] text-[#A2A7C8]">
-                        {project.index}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-4 break-words font-display text-[clamp(1.6rem,3vw,2.35rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#F5F6FF]">
-                      <button
-                        type="button"
-                        onClick={() => openCaseStudy(project)}
-                        className="text-left transition-colors hover:text-[#00E5FF]"
-                      >
-                        {project.title}
-                      </button>
-                    </h3>
-
-                    <p className="mt-3 text-base leading-[1.65] text-[#B8BCE0]">
-                      {project.summary}
-                    </p>
-
-                    {project.status === "In progress" && (
-                      <p className="mt-3 rounded-xl border border-[rgba(155,92,255,0.35)] bg-[rgba(155,92,255,0.1)] px-3.5 py-2.5 text-xs leading-relaxed text-[#E3D4FF]">
-                        Final-year project in progress. Digital Twin ML alerts,
-                        scheduling, notes, and encrypted messaging are planned
-                        features.
-                      </p>
-                    )}
-
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {project.tools.map((tool) => (
-                        <li
-                          key={tool}
-                          className="rounded-lg border border-[rgba(162,167,200,0.2)] bg-[#060711]/70 px-2.5 py-1 font-mono text-[11px] text-[#D8DCFF]"
-                        >
-                          {tool}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => openCaseStudy(project)}
-                        className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#9B5CFF] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#060711] transition-transform hover:scale-[1.03]"
-                      >
-                        Case Study
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[rgba(162,167,200,0.28)] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F6FF] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
-                        >
-                          <Github className="h-4 w-4" aria-hidden="true" />
-                          GitHub
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </motion.article>
-              </Tilt3DCard>
-            </div>
-          );
-        })}
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                    GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </Tilt3DCard>
+          </div>
+        ))}
       </div>
 
-      {/* Case Study Modal with Back button support & safe areas */}
+      {/* Case Study Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-labelledby="case-study-4dx-title"
+            aria-labelledby="light-case-title"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[85] flex items-end justify-center bg-[#060711]/80 backdrop-blur-md sm:items-center sm:p-6"
+            className="fixed inset-0 z-[85] flex items-end justify-center bg-[#0F172A]/45 backdrop-blur-sm sm:items-center sm:p-6"
             onClick={closeCaseStudy}
           >
             <motion.div
-              layoutId={`spread-${selected.id}`}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.24 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl p-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-9"
+              className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-[rgba(15,23,42,0.1)] bg-white p-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-8"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[rgba(162,167,200,0.16)] pb-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[rgba(15,23,42,0.08)] pb-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00E5FF]">
-                    Case Study {selected.index} · {selected.status}
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#3B5BDB]">
+                    {selected.status} · {selected.year}
                   </p>
                   <h3
-                    id="case-study-4dx-title"
-                    className="mt-2 break-words font-display text-2xl font-bold leading-tight text-[#F5F6FF] sm:text-4xl"
+                    id="light-case-title"
+                    className="mt-1.5 break-words font-display text-2xl font-bold text-[#0F172A] sm:text-3xl"
                   >
                     {selected.title}
                   </h3>
@@ -365,22 +249,20 @@ export function ProjectsSection() {
                   type="button"
                   onClick={closeCaseStudy}
                   aria-label="Close case study"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(162,167,200,0.24)] text-[#F5F6FF] transition-colors hover:border-[#FF4D7D] hover:text-[#FF4D7D]"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[rgba(15,23,42,0.12)] text-[#0F172A] hover:border-[#3B5BDB] hover:text-[#3B5BDB]"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {selected.plannedNote && (
-                <div className="mt-5 rounded-xl border border-[rgba(155,92,255,0.4)] bg-[rgba(155,92,255,0.12)] px-4 py-3 text-sm leading-relaxed text-[#E9DDFF]">
-                  <strong className="font-mono text-[11px] uppercase tracking-wider">
-                    In progress:{" "}
-                  </strong>
+                <div className="mt-4 rounded-xl bg-[#E0E7FF]/60 px-4 py-3 text-sm text-[#1E3A8A]">
+                  <strong>In progress: </strong>
                   {selected.plannedNote}
                 </div>
               )}
 
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[rgba(162,167,200,0.18)]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[rgba(15,23,42,0.08)]">
                 <div className="sm:hidden">
                   <MobileVerticalFlow project={selected} />
                 </div>
@@ -392,58 +274,56 @@ export function ProjectsSection() {
                   )}
                 </div>
               </div>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A2A7C8]">
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#64748B]">
                 Original illustration — not a screenshot
               </p>
 
-              <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[rgba(0,229,255,0.2)] bg-[#060711]/55 p-5">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00E5FF]">
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="rounded-2xl bg-[#F7F8FA] p-4">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#3B5BDB]">
                     Problem
                   </h4>
-                  <p className="mt-2 text-sm leading-[1.7] text-[#C8CCE8]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
                     {selected.problem}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-[rgba(155,92,255,0.24)] bg-[#060711]/55 p-5">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9B5CFF]">
+                <div className="rounded-2xl bg-[#F7F8FA] p-4">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F766E]">
                     Approach
                   </h4>
-                  <p className="mt-2 text-sm leading-[1.7] text-[#C8CCE8]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">
                     {selected.approach}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#10F0A4]">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#475569]">
                     My Role
                   </h4>
-                  <p className="mt-2 text-sm leading-[1.7] text-[#C8CCE8]">
-                    {selected.role}
-                  </p>
+                  <p className="mt-1 text-sm text-[#334155]">{selected.role}</p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF4D7D]">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#475569]">
                     Tools
                   </h4>
-                  <p className="mt-2 break-words font-mono text-xs leading-loose text-[#F5F6FF]">
+                  <p className="mt-1 font-mono text-xs text-[#0F172A]">
                     {selected.tools.join(" · ")}
                   </p>
                 </div>
               </div>
 
               {selected.repoUrl && (
-                <div className="mt-8 border-t border-[rgba(162,167,200,0.14)] pt-6">
+                <div className="mt-6 border-t border-[rgba(15,23,42,0.08)] pt-5">
                   <a
                     href={selected.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#060711] sm:w-auto"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-white hover:bg-[#3B5BDB] sm:w-auto"
                   >
                     <Github className="h-4 w-4" aria-hidden="true" />
-                    View Repository on GitHub
+                    View on GitHub
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -453,7 +333,7 @@ export function ProjectsSection() {
         )}
       </AnimatePresence>
 
-      <EditorialRule className="mt-20" />
+      <EditorialRule className="mt-16" />
     </section>
   );
 }

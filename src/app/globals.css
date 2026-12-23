@@ -1,16 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #060711;
-  --color-surface: #0e1022;
-  --color-surface-2: #151833;
-  --color-ink: #f5f6ff;
-  --color-muted: #a2a7c8;
-  --color-cyan: #00e5ff;
-  --color-violet: #9b5cff;
-  --color-coral: #ff4d7d;
-  --color-emerald: #10f0a4;
-  --color-amber: #ffb800;
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-indigo: #3b5bdb;
+  --color-teal: #0f766e;
+  --color-violet: #4f46e5;
 
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
@@ -18,28 +15,26 @@
 }
 
 :root {
-  color-scheme: dark;
-  --bg: #060711;
-  --surface: #0e1022;
-  --ink: #f5f6ff;
-  --muted: #a2a7c8;
-  --cyan: #00e5ff;
-  --violet: #9b5cff;
-  --coral: #ff4d7d;
-  --emerald: #10f0a4;
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --indigo: #3b5bdb;
+  --teal: #0f766e;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
-  background-color: #060711;
-  color: #f5f6ff;
+  background-color: #f7f8fa;
+  color: #0f172a;
   overflow-x: clip;
 }
 
 body {
-  background-color: #060711;
-  color: #f5f6ff;
+  background-color: #f7f8fa;
+  color: #0f172a;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   overflow-x: clip;
@@ -55,79 +50,72 @@ body {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Vibrant AI text gradient */
+/* Refined non-neon gradient text */
 .text-aurora {
-  background: linear-gradient(120deg, #00e5ff 0%, #9b5cff 48%, #ff4d7d 100%);
+  background: linear-gradient(120deg, #0f172a 0%, #3b5bdb 55%, #0f766e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Frosted glass card surface */
+/* Clean light glass surface */
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(21, 24, 51, 0.78) 0%,
-    rgba(11, 13, 28, 0.88) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(162, 167, 200, 0.16);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
 }
 
-/* Subtle futuristic grid backdrop */
+/* Very soft architectural grid */
 .cyber-grid {
   background-image:
-    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 92, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Animated aurora orbs (GPU transform only) */
 @keyframes auroraDriftA {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(4vw, 3vh, 0) scale(1.12);
+    transform: translate3d(3vw, 2vh, 0) scale(1.08);
   }
 }
 
 @keyframes auroraDriftB {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1.06);
+    transform: translate3d(0, 0, 0) scale(1.04);
   }
   50% {
-    transform: translate3d(-4vw, -3vh, 0) scale(0.95);
+    transform: translate3d(-3vw, -2vh, 0) scale(0.96);
   }
 }
 
 .aurora-a {
-  animation: auroraDriftA 16s ease-in-out infinite;
+  animation: auroraDriftA 18s ease-in-out infinite;
 }
 
 .aurora-b {
-  animation: auroraDriftB 19s ease-in-out infinite;
+  animation: auroraDriftB 21s ease-in-out infinite;
 }
 
-/* Prevent flash of intro loader on repeat visits or reduced motion */
 html[data-skip-intro="1"] .ik-intro-overlay {
   display: none !important;
 }
 
-/* Accessible visible focus */
 :focus-visible {
-  outline: 2px solid #00e5ff;
+  outline: 2px solid #3b5bdb;
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgba(0, 229, 255, 0.28);
-  color: #f5f6ff;
+  background: rgba(59, 91, 219, 0.16);
+  color: #0f172a;
 }
 
-/* Print styles for /resume */
 @media print {
   html,
   body {
@@ -139,7 +127,6 @@ html[data-skip-intro="1"] .ik-intro-overlay {
   }
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

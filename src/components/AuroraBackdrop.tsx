@@ -12,25 +12,23 @@ export function AuroraBackdrop() {
 
   return (
     <>
-      {/* Multi-color scroll progress rail */}
+      {/* Subtle royal-indigo to teal scroll progress rail */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed inset-x-0 top-0 z-[70] h-[2.5px] origin-left bg-gradient-to-r from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D]"
+        className="fixed inset-x-0 top-0 z-[70] h-[2.5px] origin-left bg-gradient-to-r from-[#3B5BDB] to-[#0F766E]"
       />
 
-      {/* Ambient animated aurora orbs & cyber grid */}
+      {/* Soft light pastel ambient background — zero neon */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#060711]"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#F7F8FA]"
       >
-        <div className="cyber-grid absolute inset-0 opacity-60" />
+        <div className="cyber-grid absolute inset-0" />
 
-        <div className="aurora-a absolute -left-[15%] -top-[18%] h-[58vw] max-h-[640px] w-[58vw] max-w-[640px] rounded-full bg-[radial-gradient(circle,rgba(0,229,255,0.18)_0%,rgba(155,92,255,0.08)_45%,transparent_72%)] blur-2xl" />
+        <div className="aurora-a absolute -left-[12%] -top-[16%] h-[54vw] max-h-[600px] w-[54vw] max-w-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,91,219,0.12)_0%,rgba(224,231,255,0.28)_45%,transparent_72%)] blur-2xl" />
 
-        <div className="aurora-b absolute -right-[14%] top-[18%] h-[54vw] max-h-[600px] w-[54vw] max-w-[600px] rounded-full bg-[radial-gradient(circle,rgba(155,92,255,0.22)_0%,rgba(255,77,125,0.1)_48%,transparent_74%)] blur-2xl" />
-
-        <div className="aurora-a absolute bottom-[-16%] left-[24%] h-[48vw] max-h-[540px] w-[48vw] max-w-[540px] rounded-full bg-[radial-gradient(circle,rgba(16,240,164,0.12)_0%,rgba(0,229,255,0.06)_50%,transparent_74%)] blur-2xl" />
+        <div className="aurora-b absolute -right-[12%] top-[20%] h-[50vw] max-h-[560px] w-[50vw] max-w-[560px] rounded-full bg-[radial-gradient(circle,rgba(15,118,110,0.10)_0%,rgba(204,251,241,0.25)_48%,transparent_74%)] blur-2xl" />
       </div>
     </>
   );

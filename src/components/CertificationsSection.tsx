@@ -1,60 +1,42 @@
 import { Award } from "lucide-react";
 import { CERTIFICATIONS } from "@/content/site";
 import { EditorialRule } from "./EditorialRule";
-import { Tilt3DCard } from "./Tilt3DCard";
 
 export function CertificationsSection() {
-  const colors = ["#FF4D7D", "#00E5FF"];
   return (
-    <section
-      id="certifications"
-      className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16 lg:px-12"
-    >
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFB800]">
-        05 / Certifications
+    <section id="certifications" className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#3B5BDB]">
+        Certifications
       </p>
-      <h2 className="mt-3 font-display text-3xl font-bold text-[#F5F6FF] sm:text-4xl">
-        Credentials
-      </h2>
 
-      <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {CERTIFICATIONS.map((cert, i) => {
-          const color = colors[i % colors.length];
-          return (
-            <Tilt3DCard
-              key={cert.id}
-              glowColor={`${color}26`}
-              maxTilt={5}
-              className="glass-panel rounded-3xl p-6"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl"
-                  style={{ backgroundColor: `${color}22`, color }}
-                >
-                  <Award className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="font-mono text-xs text-[#A2A7C8]">
-                  {cert.date}
-                </span>
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {CERTIFICATIONS.map((cert) => (
+          <div
+            key={cert.id}
+            className="glass-panel flex items-start justify-between gap-4 rounded-2xl p-5"
+          >
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E0E7FF] text-[#3B5BDB]">
+                <Award className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-[#0F172A] sm:text-base">
+                  {cert.title}
+                </h3>
+                <p className="mt-0.5 font-mono text-xs text-[#64748B]">
+                  {cert.issuer}
+                  {cert.distinction ? ` · ${cert.distinction}` : ""}
+                </p>
               </div>
-              <h3 className="mt-5 font-display text-xl font-bold text-[#F5F6FF]">
-                {cert.title}
-              </h3>
-              <p className="mt-1 font-mono text-xs text-[#A2A7C8]">
-                {cert.issuer}
-                {cert.distinction ? (
-                  <span style={{ color }} className="ml-2 font-semibold">
-                    · {cert.distinction}
-                  </span>
-                ) : null}
-              </p>
-            </Tilt3DCard>
-          );
-        })}
+            </div>
+            <span className="shrink-0 font-mono text-[11px] text-[#64748B]">
+              {cert.date}
+            </span>
+          </div>
+        ))}
       </div>
 
-      <EditorialRule className="mt-20" />
+      <EditorialRule className="mt-14" />
     </section>
   );
 }

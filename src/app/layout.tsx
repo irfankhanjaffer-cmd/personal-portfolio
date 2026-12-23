@@ -8,7 +8,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#060711",
+  themeColor: "#F7F8FA",
 };
 
 const spaceGrotesk = Space_Grotesk({
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: `${SITE_CONFIG.name} — ${SITE_CONFIG.roleTitle}`,
   description:
-    "Final-year B.Tech AI & Data Science student (2027, CGPA 8.28) and Co-Founder of Vmakitec Services & Tech Solutions. Seeking AI/ML and Data Science internships.",
+    "Final-year B.Tech AI & Data Science student (2027, CGPA 8.28) and Co-Founder of Vmakitec. Seeking AI/ML and Data Science internships.",
   keywords: [
     "Irfan Khan J",
     "AI/ML",
@@ -60,10 +60,7 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.roleTitle}`,
     description: SITE_CONFIG.heroLine,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -103,14 +100,14 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(sessionStorage.getItem("ik-4dx-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.skipIntro="1";}}catch(e){}})();`,
+            __html: `(function(){try{if(sessionStorage.getItem("ik-light-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.skipIntro="1";}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#060711] text-[#F5F6FF] antialiased">
+      <body className="min-h-screen bg-[#F7F8FA] text-[#0F172A] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#00E5FF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-wider focus:text-[#060711]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#3B5BDB] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
