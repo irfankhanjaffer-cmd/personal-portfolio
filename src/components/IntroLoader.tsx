@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const STORAGE_KEY = "ik-4dx-intro-seen";
+const STORAGE_KEY = "ik-linear-intro-seen";
 
 export function IntroLoader() {
   const [visible, setVisible] = useState(true);
@@ -26,7 +26,7 @@ export function IntroLoader() {
       // ignore storage errors
     }
 
-    const timer = window.setTimeout(() => setVisible(false), 1300);
+    const timer = window.setTimeout(() => setVisible(false), 1100);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -35,92 +35,47 @@ export function IntroLoader() {
     setVisible(false);
   };
 
-  const dots: { x: number; y: number; color: string }[] = [
-    // I
-    { x: 30, y: 20, color: "#00E5FF" },
-    { x: 30, y: 33, color: "#00E5FF" },
-    { x: 30, y: 46, color: "#F5F6FF" },
-    { x: 30, y: 59, color: "#9B5CFF" },
-    { x: 30, y: 72, color: "#9B5CFF" },
-    // K stem
-    { x: 48, y: 20, color: "#9B5CFF" },
-    { x: 48, y: 33, color: "#9B5CFF" },
-    { x: 48, y: 46, color: "#F5F6FF" },
-    { x: 48, y: 59, color: "#FF4D7D" },
-    { x: 48, y: 72, color: "#FF4D7D" },
-    // K upper arm
-    { x: 59, y: 37, color: "#00E5FF" },
-    { x: 68, y: 28, color: "#10F0A4" },
-    { x: 77, y: 20, color: "#10F0A4" },
-    // K lower arm
-    { x: 59, y: 55, color: "#FF4D7D" },
-    { x: 68, y: 64, color: "#FFB800" },
-    { x: 77, y: 72, color: "#FF4D7D" },
-  ];
-
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           role="dialog"
-          aria-label="Opening AI monogram intro"
+          aria-label="Opening intro"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
           onClick={dismiss}
-          className="ik-intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060711]"
+          className="ik-intro-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0B0D]"
         >
-          <div className="relative flex items-center justify-center">
-            <motion.div
-              aria-hidden="true"
-              initial={{ scale: 0.7, opacity: 0 }}
-              animate={{ scale: 1.15, opacity: 0.65 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              className="absolute h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(0,229,255,0.28),rgba(155,92,255,0.16)_45%,transparent_72%)] blur-xl"
-            />
-            <svg
-              viewBox="0 0 108 92"
-              className="relative h-24 w-28 overflow-visible sm:h-28 sm:w-32"
-              aria-hidden="true"
-            >
-              {dots.map((d, i) => {
-                const angle = (i / dots.length) * Math.PI * 2;
-                const sx = Math.cos(angle) * (42 + (i % 4) * 12);
-                const sy = Math.sin(angle) * (34 + (i % 3) * 12);
-                return (
-                  <motion.circle
-                    key={`${d.x}-${d.y}`}
-                    cx={d.x}
-                    cy={d.y}
-                    r={3.2}
-                    fill={d.color}
-                    initial={{ x: sx, y: sy, opacity: 0, scale: 0.3 }}
-                    animate={{ x: 0, y: 0, opacity: 1, scale: 1 }}
-                    transition={{
-                      duration: 0.6,
-                      delay: i * 0.02,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  />
-                );
-              })}
-            </svg>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 6 }}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.3 }}
-            className="text-aurora mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.26em]"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center"
           >
-            Irfan Khan J · AI / Data
-          </motion.p>
+            <span className="text-2xl font-semibold tracking-[-0.04em] text-[#F5F5F7]">
+              Irfan Khan J
+            </span>
+            <span className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E8E93]">
+              AI / ML · Data Science
+            </span>
+
+            {/* Minimal Apple/Linear hairline progress bar */}
+            <div className="mt-6 h-[1.5px] w-36 overflow-hidden rounded-full bg-white/10">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full origin-left bg-[#F5F5F7]"
+              />
+            </div>
+          </motion.div>
 
           <button
             type="button"
             onClick={dismiss}
-            className="mt-8 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[rgba(162,167,200,0.28)] px-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A2A7C8] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF]"
+            className="mt-10 inline-flex min-h-[44px] items-center justify-center px-4 text-xs text-[#8E8E93] transition-colors hover:text-[#F5F5F7]"
           >
-            Skip intro
+            Skip
           </button>
         </motion.div>
       )}

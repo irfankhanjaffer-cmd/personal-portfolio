@@ -1,4 +1,3 @@
-import { AuroraBackdrop } from "@/components/AuroraBackdrop";
 import { IntroLoader } from "@/components/IntroLoader";
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
@@ -13,10 +12,10 @@ import { Footer } from "@/components/Footer";
 export default function HomePage() {
   return (
     <>
-      <AuroraBackdrop />
+      <div aria-hidden="true" className="top-vignette pointer-events-none fixed inset-0 -z-10" />
       <IntroLoader />
       <Header />
-      <main id="main-content" className="pt-[64px]">
+      <main id="main-content" className="pt-[60px]">
         <HeroSection />
         <ProjectsSection />
         <AboutSection />

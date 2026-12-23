@@ -2,9 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
-import { LineReveal } from "./LineReveal";
+import { SpotlightCard } from "./SpotlightCard";
 
 type FormState = "idle" | "sending" | "success" | "error" | "unconfigured";
 
@@ -92,151 +92,154 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 md:pb-28 lg:px-12"
-    >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00E5FF]">
-            06 / Contact
-          </p>
-          <LineReveal
-            lines={["Let's build something", "intelligent together."]}
-            className="mt-3 font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.025em] text-[#F5F6FF]"
-          />
+    <section id="contact" className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20">
+      <div className="mb-10">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#8E8E93]">
+          Contact
+        </p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#F5F5F7] sm:text-4xl">
+          Get in touch
+        </h2>
+        <p className="mt-2 max-w-lg text-sm text-[#8E8E93]">
+          Open to AI/ML and Data Science internships. Reach out directly or send a message below.
+        </p>
+      </div>
 
-          <p className="mt-4 text-base leading-relaxed text-[#A2A7C8]">
-            Seeking AI/ML and Data Science internships. Reach out directly or send a message using the form.
-          </p>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="space-y-3 lg:col-span-5">
+          {[
+            { label: "Email", value: SITE_CONFIG.email, href: `mailto:${SITE_CONFIG.email}`, ext: false },
+            { label: "LinkedIn", value: "linkedin.com/in/irfan-khan-2b620a2b2", href: SITE_CONFIG.links.linkedin, ext: true },
+            { label: "GitHub", value: "github.com/irfankhanjaffer-cmd", href: SITE_CONFIG.links.github, ext: true },
+            { label: "Company", value: "vmakitec.tech", href: SITE_CONFIG.links.vmakitec, ext: true },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.ext ? "_blank" : undefined}
+              rel={item.ext ? "noopener noreferrer" : undefined}
+              className="bento-surface flex min-h-[60px] items-center justify-between gap-3 rounded-2xl px-5 py-3.5"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
+                  {item.label}
+                </p>
+                <p className="mt-0.5 break-all text-sm text-[#F5F5F7]">
+                  {item.value}
+                </p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8E8E93]" aria-hidden="true" />
+            </a>
+          ))}
 
-          <ul className="mt-7 space-y-3">
-            {[
-              { label: SITE_CONFIG.email, href: `mailto:${SITE_CONFIG.email}`, ext: false, c: "#00E5FF" },
-              { label: "LinkedIn Profile", href: SITE_CONFIG.links.linkedin, ext: true, c: "#9B5CFF" },
-              { label: "GitHub Repositories", href: SITE_CONFIG.links.github, ext: true, c: "#10F0A4" },
-              { label: "Vmakitec Services", href: SITE_CONFIG.links.vmakitec, ext: true, c: "#FF4D7D" },
-            ].map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target={link.ext ? "_blank" : undefined}
-                  rel={link.ext ? "noopener noreferrer" : undefined}
-                  className="glass-panel flex min-h-[50px] items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-[#F5F6FF] transition-colors hover:border-[#00E5FF]/60"
-                >
-                  <span className="break-all">{link.label}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" style={{ color: link.c }} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link
-                href={SITE_CONFIG.resumePageUrl}
-                className="glass-panel flex min-h-[50px] items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm text-[#F5F6FF] transition-colors hover:border-[#9B5CFF]/60"
-              >
-                <span>Public Resume (without phone number)</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FFB800]" aria-hidden="true" />
-              </Link>
-            </li>
-          </ul>
+          <Link
+            href={SITE_CONFIG.resumePageUrl}
+            className="bento-surface flex min-h-[60px] items-center justify-between gap-3 rounded-2xl px-5 py-3.5"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
+                Resume
+              </p>
+              <p className="mt-0.5 text-sm text-[#F5F5F7]">
+                Public copy (without phone number)
+              </p>
+            </div>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8E8E93]" aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="glass-panel rounded-3xl p-6 sm:p-8"
-          >
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="ai-name"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#A2A7C8]"
-                >
-                  Name
-                </label>
-                <input
-                  id="ai-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="min-h-[48px] w-full rounded-xl border border-[rgba(162,167,200,0.22)] bg-[#060711]/80 px-4 py-3 text-base text-[#F5F6FF] placeholder:text-[#A2A7C8]/50 focus:border-[#00E5FF] focus:outline-none"
-                />
+          <SpotlightCard className="h-full rounded-3xl p-6 sm:p-8">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="ln-name"
+                    className="mb-1.5 block text-xs font-medium text-[#C7C7CC]"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="ln-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your name"
+                    className="min-h-[46px] w-full rounded-xl border border-white/[0.1] bg-[#0B0B0D] px-3.5 py-2.5 text-base text-[#F5F5F7] placeholder:text-[#8E8E93]/60 focus:border-[#2F6BFF] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="ln-email"
+                    className="mb-1.5 block text-xs font-medium text-[#C7C7CC]"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="ln-email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="min-h-[46px] w-full rounded-xl border border-white/[0.1] bg-[#0B0B0D] px-3.5 py-2.5 text-base text-[#F5F5F7] placeholder:text-[#8E8E93]/60 focus:border-[#2F6BFF] focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>
                 <label
-                  htmlFor="ai-email"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#A2A7C8]"
+                  htmlFor="ln-message"
+                  className="mb-1.5 block text-xs font-medium text-[#C7C7CC]"
                 >
-                  Email
+                  Message
                 </label>
-                <input
-                  id="ai-email"
-                  name="email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
+                <textarea
+                  id="ln-message"
+                  name="message"
+                  rows={5}
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
-                  className="min-h-[48px] w-full rounded-xl border border-[rgba(162,167,200,0.22)] bg-[#060711]/80 px-4 py-3 text-base text-[#F5F6FF] placeholder:text-[#A2A7C8]/50 focus:border-[#00E5FF] focus:outline-none"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell me about the internship or project..."
+                  className="w-full resize-y rounded-xl border border-white/[0.1] bg-[#0B0B0D] px-3.5 py-2.5 text-base text-[#F5F5F7] placeholder:text-[#8E8E93]/60 focus:border-[#2F6BFF] focus:outline-none"
                 />
               </div>
-            </div>
 
-            <div className="mt-5">
-              <label
-                htmlFor="ai-message"
-                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#A2A7C8]"
+              {feedback && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm ${
+                    status === "success"
+                      ? "border-[#2F6BFF]/40 bg-[#2F6BFF]/10 text-[#C7D7FF]"
+                      : "border-white/[0.16] bg-white/[0.04] text-[#F5F5F7]"
+                  }`}
+                >
+                  {status === "success" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6BFF]" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8E8E93]" aria-hidden="true" />
+                  )}
+                  <span>{feedback}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#F5F5F7] px-6 py-3 text-sm font-medium text-[#0B0B0D] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                Message
-              </label>
-              <textarea
-                id="ai-message"
-                name="message"
-                rows={5}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me about the internship, role, or project..."
-                className="w-full resize-y rounded-xl border border-[rgba(162,167,200,0.22)] bg-[#060711]/80 px-4 py-3 text-base text-[#F5F6FF] placeholder:text-[#A2A7C8]/50 focus:border-[#00E5FF] focus:outline-none"
-              />
-            </div>
-
-            {feedback && (
-              <div
-                role="status"
-                aria-live="polite"
-                className={`mt-5 flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
-                  status === "success"
-                    ? "border-[#10F0A4]/40 bg-[#10F0A4]/10 text-[#10F0A4]"
-                    : "border-[#FF4D7D]/45 bg-[#FF4D7D]/10 text-[#FFB6C7]"
-                }`}
-              >
-                {status === "success" ? (
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                ) : (
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                )}
-                <span>{feedback}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="mt-6 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D] px-7 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-[#060711] shadow-[0_10px_28px_rgba(155,92,255,0.25)] transition-transform hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              {status === "sending" ? "Sending..." : "Send Message"}
-            </button>
-          </form>
+                {status === "sending" ? "Sending..." : "Send message"}
+              </button>
+            </form>
+          </SpotlightCard>
         </div>
       </div>
     </section>
