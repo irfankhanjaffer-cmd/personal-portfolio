@@ -17,12 +17,18 @@ export function ContactSection() {
   const formspreeEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
   const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
+  const clearStatus = () => {
+    if (status === "error" || status === "unconfigured") {
+      setStatus("idle");
+      setFeedback("");
+    }
+  };
+
   const validate = () => {
     if (name.trim().length < 2) return "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
       return "Please enter a valid email address.";
-    if (message.trim().length < 10)
-      return "Please include a short message (at least 10 characters).";
+    if (message.trim().length < 2) return "Please enter a message.";
     return null;
   };
 
@@ -134,9 +140,9 @@ export function ContactSection() {
                 </label>
                 <input
                   id="lt-name" name="name" type="text" autoComplete="name" required
-                  value={name} onChange={(e) => setName(e.target.value)}
+                  value={name} onChange={(e) => { setName(e.target.value); clearStatus(); }}
                   placeholder="Your name"
-                  className="min-h-[46px] w-full rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none focus:ring-2 focus:ring-[#3B5BDB]/15 focus-visible:outline-none"
                 />
               </div>
               <div>
@@ -145,9 +151,9 @@ export function ContactSection() {
                 </label>
                 <input
                   id="lt-email" name="email" type="email" inputMode="email" autoComplete="email" required
-                  value={email} onChange={(e) => setEmail(e.target.value)}
+                  value={email} onChange={(e) => { setEmail(e.target.value); clearStatus(); }}
                   placeholder="you@company.com"
-                  className="min-h-[46px] w-full rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none"
+                  className="min-h-[46px] w-full rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none focus:ring-2 focus:ring-[#3B5BDB]/15 focus-visible:outline-none"
                 />
               </div>
             </div>
@@ -158,9 +164,9 @@ export function ContactSection() {
               </label>
               <textarea
                 id="lt-message" name="message" rows={4} required
-                value={message} onChange={(e) => setMessage(e.target.value)}
+                value={message} onChange={(e) => { setMessage(e.target.value); clearStatus(); }}
                 placeholder="Role or internship details..."
-                className="w-full resize-y rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none"
+                className="min-h-[112px] w-full resize-none rounded-xl border border-[rgba(15,23,42,0.12)] bg-[#F7F8FA] px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#3B5BDB] focus:outline-none focus:ring-2 focus:ring-[#3B5BDB]/15 focus-visible:outline-none sm:resize-y"
               />
             </div>
 
