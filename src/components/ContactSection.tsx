@@ -34,13 +34,6 @@ export function ContactSection() {
       setFeedback(err);
       return;
     }
-    if (!formspreeEndpoint && !web3formsKey) {
-      setStatus("unconfigured");
-      setFeedback(
-        `Live form delivery is not connected yet. Please email ${SITE_CONFIG.email} directly.`
-      );
-      return;
-    }
     setStatus("sending");
     setFeedback("");
     try {
@@ -50,20 +43,35 @@ export function ContactSection() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
         })
-        : await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            name: name.trim(),
-            email: email.trim(),
-            message: message.trim(),
-            subject: `Portfolio Inquiry from ${name.trim()}`,
-          }),
-        });
-      if (!res.ok) throw new Error("Failed");
+        : web3formsKey
+          ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: web3formsKey,
+              name: name.trim(),
+              email: email.trim(),
+              message: message.trim(),
+              subject: `Portfolio Inquiry from ${name.trim()}`,
+            }),
+          })
+          : await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name: name.trim(),
+              email: email.trim(),
+              message: message.trim(),
+              _subject: `New Portfolio Inquiry from ${name.trim()}`,
+              _template: "table",
+            }),
+          });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || (data && data.success === false)) {
+        throw new Error(data?.message || "Failed to send");
+      }
       setStatus("success");
-      setFeedback("Message sent. Thank you for reaching out.");
+      setFeedback("Message sent! Thank you for reaching out — I'll reply soon.");
       setName("");
       setEmail("");
       setMessage("");
