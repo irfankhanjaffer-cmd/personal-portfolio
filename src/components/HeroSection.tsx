@@ -22,11 +22,11 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(59,91,219,0.2)] bg-white px-3.5 py-1.5 shadow-sm"
+            className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[rgba(59,91,219,0.2)] bg-white px-3 py-1.5 shadow-sm sm:mb-5 sm:px-3.5"
           >
-            <span className="h-2 w-2 rounded-full bg-[#3B5BDB]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#3B5BDB]">
-              Seeking AI/ML &amp; Data Science Internships
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#3B5BDB]" aria-hidden="true" />
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#3B5BDB] sm:text-[11px] sm:tracking-[0.12em]">
+              AI/ML &amp; Data Science Internships
             </span>
           </motion.div>
 
@@ -34,14 +34,14 @@ export function HeroSection() {
             as="h1"
             immediate
             lines={["Irfan Khan J"]}
-            className="text-aurora break-words font-display text-[clamp(2.9rem,11vw,6.1rem)] font-bold leading-[0.94] tracking-[-0.035em]"
+            className="text-aurora break-words font-display text-[clamp(2.75rem,12vw,6.1rem)] font-bold leading-[0.94] tracking-[-0.035em]"
           />
 
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14 }}
-            className="mt-4 max-w-lg text-base leading-[1.6] text-[#475569] sm:text-xl"
+            className="mt-3.5 max-w-lg text-[15px] leading-[1.6] text-[#475569] sm:mt-4 sm:text-xl"
           >
             {SITE_CONFIG.heroLine}
           </motion.p>
@@ -50,38 +50,38 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.22 }}
-            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-row sm:items-center sm:gap-3"
           >
             <a
               href="#work"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#3B5BDB]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#3B5BDB] sm:px-6 sm:text-xs sm:tracking-[0.12em]"
             >
-              View Projects
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              Projects
+              <ArrowDownRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
             </a>
 
             <Link
               href={SITE_CONFIG.resumePageUrl}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[rgba(15,23,42,0.14)] bg-white px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-[#0F172A] transition-colors hover:border-[#3B5BDB] hover:text-[#3B5BDB]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-[rgba(15,23,42,0.14)] bg-white px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#0F172A] transition-colors hover:border-[#3B5BDB] hover:text-[#3B5BDB] sm:px-6 sm:text-xs sm:tracking-[0.12em]"
             >
               Resume
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </Link>
           </motion.div>
 
-          {/* Compact 3-stat strip */}
-          <dl className="mt-8 grid grid-cols-3 gap-3 sm:mt-10 sm:gap-4">
+          {/* Compact 3-stat strip proportioned for 320px–430px phones */}
+          <dl className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4">
             {[
               { label: "CGPA", value: <CountUpStat value={SITE_CONFIG.cgpa} decimals={2} />, color: "#3B5BDB" },
-              { label: "Graduating", value: <CountUpStat value={SITE_CONFIG.graduationYear} />, color: "#0F766E" },
+              { label: "Class", value: <CountUpStat value={SITE_CONFIG.graduationYear} />, color: "#0F766E" },
               { label: "Venture", value: "Vmakitec", color: "#0F172A" },
             ].map((stat) => (
-              <div key={stat.label} className="glass-panel rounded-2xl p-3.5 sm:p-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#475569]">
+              <div key={stat.label} className="glass-panel min-w-0 rounded-2xl p-2.5 text-center sm:p-4 sm:text-left">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#475569] sm:text-[10px] sm:tracking-[0.14em]">
                   {stat.label}
                 </dt>
                 <dd
-                  className="mt-1 font-display text-lg font-bold sm:text-2xl"
+                  className="mt-0.5 truncate font-display text-[15px] font-bold sm:mt-1 sm:text-2xl"
                   style={{ color: stat.color }}
                 >
                   {stat.value}

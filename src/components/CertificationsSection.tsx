@@ -13,14 +13,14 @@ export function CertificationsSection() {
         {CERTIFICATIONS.map((cert) => (
           <div
             key={cert.id}
-            className="glass-panel flex items-start justify-between gap-4 rounded-2xl p-5"
+            className="glass-panel flex flex-col justify-between gap-2 rounded-2xl p-4 sm:flex-row sm:items-start sm:gap-4 sm:p-5"
           >
             <div className="flex items-start gap-3">
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E0E7FF] text-[#3B5BDB]">
                 <Award className="h-4 w-4" aria-hidden="true" />
               </span>
-              <div>
-                <h3 className="text-sm font-semibold text-[#0F172A] sm:text-base">
+              <div className="min-w-0">
+                <h3 className="break-words text-sm font-semibold text-[#0F172A] sm:text-base">
                   {cert.title}
                 </h3>
                 <p className="mt-0.5 font-mono text-xs text-[#64748B]">
@@ -29,7 +29,7 @@ export function CertificationsSection() {
                 </p>
               </div>
             </div>
-            <span className="shrink-0 font-mono text-[11px] text-[#64748B]">
+            <span className="shrink-0 pl-12 font-mono text-[11px] text-[#64748B] sm:pl-0">
               {cert.date}
             </span>
           </div>

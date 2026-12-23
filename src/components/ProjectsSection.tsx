@@ -13,17 +13,17 @@ import {
 
 function MobileVerticalFlow({ project }: { project: Project }) {
   return (
-    <div className="bg-[#F1F5F9] p-4">
+    <div className="bg-[#F1F5F9] p-3.5">
       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#475569]">
         {project.id === "ecommerce-pipeline"
           ? "Pipeline Overview"
           : "Planned Scope · In Progress"}
       </p>
-      <div className="mt-3 flex flex-col">
+      <div className="mt-2.5 flex flex-col">
         {project.architectureStages.map((stage, idx) => (
           <div key={stage.id} className="flex flex-col items-stretch">
-            <div className="rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5">
-              <div className="flex items-center justify-between">
+            <div className="rounded-xl border border-[#CBD5E1] bg-white px-3.5 py-2">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-semibold text-[#3B5BDB]">
                   0{idx + 1}
                 </span>
@@ -31,11 +31,11 @@ function MobileVerticalFlow({ project }: { project: Project }) {
                   {stage.label}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-[#64748B]">{stage.detail}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#64748B]">{stage.detail}</p>
             </div>
             {idx < project.architectureStages.length - 1 && (
-              <div className="flex justify-center py-1" aria-hidden="true">
-                <ArrowDown className="h-3.5 w-3.5 text-[#3B5BDB]" />
+              <div className="flex justify-center py-0.5" aria-hidden="true">
+                <ArrowDown className="h-3 w-3 text-[#3B5BDB]" />
               </div>
             )}
           </div>

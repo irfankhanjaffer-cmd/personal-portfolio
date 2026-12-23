@@ -351,7 +351,7 @@ export function Neural4DCanvas() {
         onMouseLeave={() => {
           pointerRef.current.active = false;
         }}
-        className="glass-panel relative aspect-[4/3] w-full overflow-hidden rounded-3xl sm:aspect-[5/4] lg:aspect-square"
+        className="glass-panel relative aspect-[5/4] max-h-[300px] w-full overflow-hidden rounded-3xl sm:aspect-[4/3] sm:max-h-none lg:aspect-square"
         role="img"
         aria-label="Interactive 4D tesseract, AI neural network, and IK signal visualization"
       >
