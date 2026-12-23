@@ -42,16 +42,22 @@ export function ContactSection() {
     }
     setStatus("sending");
     setFeedback("");
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 9000);
+
     try {
       const res = formspreeEndpoint
         ? await fetch(formspreeEndpoint, {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
         })
         : web3formsKey
           ? await fetch("https://api.web3forms.com/submit", {
             method: "POST",
+            signal: controller.signal,
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
               access_key: web3formsKey,
@@ -63,6 +69,7 @@ export function ContactSection() {
           })
           : await fetch(`https://formsubmit.co/ajax/${SITE_CONFIG.email}`, {
             method: "POST",
+            signal: controller.signal,
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
               name: name.trim(),
@@ -70,20 +77,42 @@ export function ContactSection() {
               message: message.trim(),
               _subject: `New Portfolio Inquiry from ${name.trim()}`,
               _template: "table",
+              _captcha: "false",
             }),
           });
+
       const data = await res.json().catch(() => null);
-      if (!res.ok || (data && data.success === false)) {
-        throw new Error(data?.message || "Failed to send");
+      const isFormSubmitFalse =
+        data && (data.success === false || data.success === "false");
+
+      if (!res.ok || isFormSubmitFalse) {
+        const msg =
+          typeof data?.message === "string" ? data.message : "Failed to send";
+        if (msg.toLowerCase().includes("activat")) {
+          setStatus("error");
+          setFeedback(
+            `One-time activation needed: open ${SITE_CONFIG.email} and click "Activate Form" in the email from FormSubmit, then resend.`
+          );
+          return;
+        }
+        throw new Error(msg);
       }
+
       setStatus("success");
       setFeedback("Message sent! Thank you for reaching out — I'll reply soon.");
       setName("");
       setEmail("");
       setMessage("");
-    } catch {
+    } catch (err) {
       setStatus("error");
-      setFeedback(`Could not send right now. Please email ${SITE_CONFIG.email} directly.`);
+      const isTimeout = err instanceof Error && err.name === "AbortError";
+      setFeedback(
+        isTimeout
+          ? `Request timed out. Your browser may be blocking FormSubmit (e.g., Brave Shields). Use the email link on the left to send directly to ${SITE_CONFIG.email}.`
+          : `Could not send automatically. Please tap the email link on the left to send directly to ${SITE_CONFIG.email}.`
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
