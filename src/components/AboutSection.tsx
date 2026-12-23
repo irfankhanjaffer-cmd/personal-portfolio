@@ -1,45 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { GraduationCap, Globe } from "lucide-react";
 import { ABOUT_CONTENT, SITE_CONFIG } from "@/content/site";
 import { EditorialRule } from "./EditorialRule";
 import { LineReveal } from "./LineReveal";
 import { CountUpStat } from "./CountUpStat";
+import { Tilt3DCard } from "./Tilt3DCard";
 
 export function AboutSection() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32 lg:px-12"
+      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24 lg:px-12"
     >
-      <EditorialRule className="mb-14" />
-
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#66645F]">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B5CFF]">
             02 / About
           </p>
-
-          <div className="mt-8 border-t border-[rgba(17,17,17,0.14)] pt-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#66645F]">
-              Cumulative GPA
-            </p>
-            <p className="mt-1 font-serif text-6xl font-normal leading-none text-[#111111] sm:text-7xl">
-              <CountUpStat value={SITE_CONFIG.cgpa} decimals={2} />
-            </p>
-            <p className="mt-2 font-mono text-[11px] text-[#66645F]">
-              Out of {SITE_CONFIG.cgpaScale} · B.Tech AI &amp; DS (2027)
-            </p>
-          </div>
-        </div>
-
-        <div className="lg:col-span-8">
           <LineReveal
             lines={[ABOUT_CONTENT.heading]}
-            className="font-serif text-[clamp(2.2rem,4.6vw,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#111111]"
+            className="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#F5F6FF]"
           />
 
-          <div className="mt-8 space-y-5 text-base leading-[1.78] text-[#111111]/85 sm:text-lg">
+          <div className="mt-7 space-y-4 text-base leading-[1.78] text-[#C8CCE8]">
             {ABOUT_CONTENT.paragraphs.map((p, idx) => (
               <motion.p
                 key={idx}
@@ -52,50 +37,72 @@ export function AboutSection() {
               </motion.p>
             ))}
           </div>
+        </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-[rgba(17,17,17,0.14)] pt-8 sm:grid-cols-2">
-            <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#66645F]">
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <Tilt3DCard
+            glowColor="rgba(0, 229, 255, 0.2)"
+            className="glass-panel rounded-3xl p-6"
+          >
+            <div className="flex items-center gap-2.5 text-[#00E5FF]">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
                 Education
-              </h3>
-              <ul className="mt-4 space-y-5">
-                {ABOUT_CONTENT.education.map((edu) => (
-                  <li key={edu.degree}>
-                    <p className="text-sm font-semibold text-[#111111]">
-                      {edu.degree}
-                    </p>
-                    <p className="mt-0.5 text-sm text-[#66645F]">
-                      {edu.institution}
-                    </p>
-                    <p className="mt-1 font-mono text-[11px] text-[#66645F]">
-                      {edu.period} · {edu.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              </span>
             </div>
 
-            <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#66645F]">
-                Languages
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {ABOUT_CONTENT.languages.map((lang) => (
-                  <li
-                    key={lang.name}
-                    className="flex items-baseline justify-between border-b border-[rgba(17,17,17,0.1)] pb-2 text-sm"
-                  >
-                    <span className="text-[#111111]">{lang.name}</span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#66645F]">
-                      {lang.level}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-4 flex items-baseline gap-2">
+              <span className="text-aurora font-display text-5xl font-bold">
+                <CountUpStat value={SITE_CONFIG.cgpa} decimals={2} />
+              </span>
+              <span className="font-mono text-xs text-[#A2A7C8]">/ 10 CGPA</span>
             </div>
-          </div>
+
+            <ul className="mt-5 space-y-4 border-t border-[rgba(162,167,200,0.14)] pt-4">
+              {ABOUT_CONTENT.education.map((edu) => (
+                <li key={edu.degree}>
+                  <p className="text-sm font-semibold text-[#F5F6FF]">
+                    {edu.degree}
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#A2A7C8]">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-[#00E5FF]">
+                    {edu.period}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Tilt3DCard>
+
+          <Tilt3DCard
+            glowColor="rgba(16, 240, 164, 0.16)"
+            className="glass-panel rounded-3xl p-6"
+          >
+            <div className="flex items-center gap-2.5 text-[#10F0A4]">
+              <Globe className="h-4 w-4" aria-hidden="true" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
+                Languages
+              </span>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
+              {ABOUT_CONTENT.languages.map((lang) => (
+                <li
+                  key={lang.name}
+                  className="inline-flex items-baseline gap-2 rounded-full border border-[rgba(162,167,200,0.2)] bg-[#060711]/60 px-3.5 py-2 text-sm text-[#F5F6FF]"
+                >
+                  <span>{lang.name}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#10F0A4]">
+                    {lang.level}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Tilt3DCard>
         </div>
       </div>
+
+      <EditorialRule className="mt-20" />
     </section>
   );
 }

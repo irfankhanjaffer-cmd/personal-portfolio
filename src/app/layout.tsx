@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { SITE_CONFIG } from "@/content/site";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import "./globals.css";
@@ -8,14 +8,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F4F2ED",
+  themeColor: "#060711",
 };
 
-const instrumentSerif = Instrument_Serif({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -43,6 +42,7 @@ export const metadata: Metadata = {
     "Python",
     "SQL",
     "PostgreSQL",
+    "SQLite",
     "Power BI",
     "Portfolio",
     "Chennai",
@@ -97,20 +97,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(sessionStorage.getItem("ik-editorial-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.skipIntro="1";}}catch(e){}})();`,
+            __html: `(function(){try{if(sessionStorage.getItem("ik-4dx-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.skipIntro="1";}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#F4F2ED] text-[#111111] antialiased">
+      <body className="min-h-screen bg-[#060711] text-[#F5F6FF] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:bg-[#2F4BFF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-[#F4F2ED]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#00E5FF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:uppercase focus:tracking-wider focus:text-[#060711]"
         >
           Skip to main content
         </a>

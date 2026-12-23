@@ -1,96 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCE } from "@/content/site";
 import { EditorialRule } from "./EditorialRule";
 import { LineReveal } from "./LineReveal";
+import { Tilt3DCard } from "./Tilt3DCard";
+
+const EXP_COLORS = ["#00E5FF", "#9B5CFF", "#10F0A4"];
 
 export function ExperienceSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 75%", "end 70%"],
+  });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
+
   return (
     <section
       id="experience"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32 lg:px-12"
+      className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24 lg:px-12"
     >
-      <EditorialRule className="mb-14" />
-
       <div className="max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#66645F]">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#10F0A4]">
           04 / Experience
         </p>
         <LineReveal
           lines={["Ventures, analytics work", "& internships."]}
-          className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.2rem)] font-normal leading-[1.0] tracking-[-0.02em] text-[#111111]"
+          className="mt-3 font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.025em] text-[#F5F6FF]"
         />
       </div>
 
-      <div className="mt-14 divide-y divide-[rgba(17,17,17,0.14)] border-y border-[rgba(17,17,17,0.14)]">
-        {EXPERIENCE.map((item, idx) => (
-          <motion.article
-            key={item.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45, delay: idx * 0.06 }}
-            className="grid grid-cols-1 gap-6 py-9 lg:grid-cols-12"
-          >
-            <div className="lg:col-span-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#2F4BFF]">
-                {item.type}
-              </p>
-              <p className="mt-1.5 font-mono text-xs text-[#66645F]">
-                {item.period}
-              </p>
-              {item.location && (
-                <p className="mt-0.5 font-mono text-[11px] text-[#66645F]">
-                  {item.location}
-                </p>
-              )}
-            </div>
+      <div ref={ref} className="relative mt-14 pl-7 sm:pl-10">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-3 left-2 top-3 w-[1px] bg-[rgba(162,167,200,0.18)] sm:left-3"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: lineScale }}
+          className="absolute bottom-3 left-2 top-3 w-[2.5px] origin-top rounded-full bg-gradient-to-b from-[#00E5FF] via-[#9B5CFF] to-[#10F0A4] sm:left-[11px]"
+        />
 
-            <div className="min-w-0 lg:col-span-9">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="break-words font-serif text-3xl font-normal text-[#111111]">
-                  {item.role}
-                </h3>
-                {item.url && (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] underline underline-offset-4 transition-colors hover:text-[#2F4BFF]"
-                  >
-                    vmakitec.tech
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
+        <div className="space-y-7">
+          {EXPERIENCE.map((item, idx) => {
+            const color = EXP_COLORS[idx % EXP_COLORS.length];
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="relative"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#060711] sm:-left-[34px]"
+                  style={{ backgroundColor: color, boxShadow: `0 0 14px ${color}` }}
+                />
 
-              <p className="mt-1 text-sm font-medium text-[#66645F]">
-                {item.organization}
-              </p>
-
-              <ul className="mt-5 space-y-2 text-sm leading-[1.7] text-[#111111]/85 sm:text-base">
-                {item.summary.map((line) => (
-                  <li key={line} className="flex items-start gap-3">
+                <Tilt3DCard
+                  glowColor={`${color}22`}
+                  maxTilt={4}
+                  className="glass-panel rounded-3xl p-6 sm:p-7"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#2F4BFF]"
-                    />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
+                      className="rounded-full px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em]"
+                      style={{ color, backgroundColor: `${color}1f` }}
+                    >
+                      {item.type}
+                    </span>
+                    <span className="font-mono text-xs text-[#A2A7C8]">
+                      {item.period}
+                      {item.location ? ` · ${item.location}` : ""}
+                    </span>
+                  </div>
 
-              {item.tags && (
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#66645F]">
-                  {item.tags.join(" · ")}
-                </p>
-              )}
-            </div>
-          </motion.article>
-        ))}
+                  <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="break-words font-display text-xl font-bold text-[#F5F6FF] sm:text-2xl">
+                      {item.role}
+                    </h3>
+                    {item.url && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[36px] items-center gap-1 font-mono text-xs text-[#00E5FF] hover:underline"
+                      >
+                        vmakitec.tech
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+
+                  <p className="mt-1 text-sm font-medium text-[#A2A7C8]">
+                    {item.organization}
+                  </p>
+
+                  <ul className="mt-4 space-y-2 text-sm leading-[1.68] text-[#C8CCE8]">
+                    {item.summary.map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: color }}
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Tilt3DCard>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
+
+      <EditorialRule className="mt-20" />
     </section>
   );
 }

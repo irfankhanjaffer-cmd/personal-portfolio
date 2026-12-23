@@ -17,20 +17,16 @@ export function Header() {
     const updateActive = () => {
       const y = window.scrollY;
       setScrolled(y > 16);
-
       if (y < 180) {
         setActiveId("");
         return;
       }
-
       const probe = y + window.innerHeight * 0.32;
       let current = "";
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (!el) continue;
-        if (el.offsetTop <= probe) {
-          current = item.id;
-        }
+        if (el.offsetTop <= probe) current = item.id;
       }
       setActiveId(current);
     };
@@ -44,7 +40,6 @@ export function Header() {
     };
   }, []);
 
-  // Lock background scroll & manage focus when full-screen mobile menu opens/closes
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
@@ -62,9 +57,7 @@ export function Header() {
 
   const closeMenu = () => {
     setMenuOpen(false);
-    window.setTimeout(() => {
-      menuButtonRef.current?.focus();
-    }, 10);
+    window.setTimeout(() => menuButtonRef.current?.focus(), 10);
   };
 
   useEffect(() => {
@@ -78,42 +71,50 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-[60px] w-full pt-[env(safe-area-inset-top)] transition-colors duration-200 ${
+        className={`fixed inset-x-0 top-0 z-50 h-[64px] w-full pt-[env(safe-area-inset-top)] transition-all duration-300 ${
           scrolled || menuOpen
-            ? "border-b border-[rgba(17,17,17,0.12)] bg-[#F4F2ED]/95 backdrop-blur-md"
-            : "border-b border-[rgba(17,17,17,0.06)] bg-[#F4F2ED]"
+            ? "border-b border-[rgba(0,229,255,0.16)] bg-[#060711]/88 backdrop-blur-xl"
+            : "border-b border-[rgba(162,167,200,0.08)] bg-[#060711]/55 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto grid h-full max-w-7xl grid-cols-12 items-center px-5 sm:px-8 lg:px-12">
           <a
             href="#hero"
             onClick={() => menuOpen && setMenuOpen(false)}
-            className="col-span-7 inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#111111] transition-colors hover:text-[#2F4BFF] md:col-span-3"
+            className="col-span-7 inline-flex min-h-[44px] items-center gap-2.5 whitespace-nowrap md:col-span-3"
           >
-            <span
-              className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#2F4BFF]"
-              aria-hidden="true"
-            />
-            <span>{SITE_CONFIG.name}</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D] font-display text-xs font-bold text-[#060711] shadow-[0_0_20px_rgba(0,229,255,0.3)]">
+              {SITE_CONFIG.monogram}
+            </span>
+            <span className="font-display text-sm font-semibold tracking-tight text-[#F5F6FF]">
+              {SITE_CONFIG.name}
+            </span>
           </a>
 
           <nav
             aria-label="Primary navigation"
             className="hidden justify-center md:col-span-6 md:flex"
           >
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-1 rounded-full border border-[rgba(162,167,200,0.16)] bg-[#0E1022]/75 p-1 backdrop-blur-md">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className={`whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                      className={`relative block whitespace-nowrap rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-200 ${
                         isActive
-                          ? "text-[#2F4BFF]"
-                          : "text-[#66645F] hover:text-[#111111]"
+                          ? "text-[#060711]"
+                          : "text-[#A2A7C8] hover:text-[#F5F6FF]"
                       }`}
                     >
+                      {isActive && (
+                        <motion.span
+                          layoutId="header-active-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#00E5FF] to-[#9B5CFF]"
+                        />
+                      )}
                       {item.label}
                     </a>
                   </li>
@@ -125,7 +126,7 @@ export function Header() {
           <div className="col-span-5 flex items-center justify-end gap-3 md:col-span-3">
             <Link
               href={SITE_CONFIG.resumePageUrl}
-              className="hidden items-center gap-1 whitespace-nowrap border-b border-[#111111] pb-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] transition-colors duration-200 hover:border-[#2F4BFF] hover:text-[#2F4BFF] md:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#060711] transition-transform duration-200 hover:scale-[1.03] md:inline-flex"
             >
               Resume
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -136,18 +137,14 @@ export function Header() {
               type="button"
               onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
               aria-expanded={menuOpen}
-              aria-controls="mobile-editorial-menu"
+              aria-controls="mobile-4dx-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#111111] md:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[rgba(162,167,200,0.22)] bg-[#0E1022]/85 text-[#F5F6FF] transition-colors hover:border-[#00E5FF] md:hidden"
             >
               {menuOpen ? (
-                <>
-                  Close <X className="h-4 w-4" aria-hidden="true" />
-                </>
+                <X className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <>
-                  Menu <Menu className="h-4 w-4" aria-hidden="true" />
-                </>
+                <Menu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -157,48 +154,62 @@ export function Header() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            id="mobile-editorial-menu"
+            id="mobile-4dx-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            exit={{ opacity: 0, y: -14 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 top-[60px] z-40 flex h-[calc(100dvh-60px)] flex-col justify-between overflow-y-auto bg-[#F4F2ED] px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-6 md:hidden"
+            className="fixed inset-x-0 top-[64px] z-40 flex h-[calc(100dvh-64px)] flex-col justify-between overflow-y-auto bg-[#060711]/98 px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-6 backdrop-blur-2xl md:hidden"
           >
-            <ul className="divide-y divide-[rgba(17,17,17,0.14)] border-y border-[rgba(17,17,17,0.14)]">
-              {NAV_ITEMS.map((item, idx) => (
-                <li key={item.id}>
-                  <a
-                    ref={idx === 0 ? firstMenuLinkRef : undefined}
-                    href={`#${item.id}`}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-[60px] items-baseline justify-between py-4 transition-colors ${
-                      activeId === item.id ? "text-[#2F4BFF]" : "text-[#111111]"
-                    }`}
-                  >
-                    <span className="font-serif text-4xl leading-none">
-                      {item.label}
-                    </span>
-                    <span className="font-mono text-xs text-[#66645F]">
-                      0{idx + 1}
-                    </span>
-                  </a>
-                </li>
-              ))}
+            <ul className="space-y-2">
+              {NAV_ITEMS.map((item, idx) => {
+                const colors = [
+                  "#00E5FF",
+                  "#9B5CFF",
+                  "#10F0A4",
+                  "#FF4D7D",
+                  "#FFB800",
+                ];
+                return (
+                  <li key={item.id}>
+                    <a
+                      ref={idx === 0 ? firstMenuLinkRef : undefined}
+                      href={`#${item.id}`}
+                      onClick={() => setMenuOpen(false)}
+                      className={`glass-panel flex min-h-[60px] items-center justify-between rounded-2xl px-5 py-4 transition-colors ${
+                        activeId === item.id
+                          ? "border-[#00E5FF]/50"
+                          : "border-[rgba(162,167,200,0.14)]"
+                      }`}
+                    >
+                      <span className="font-display text-2xl font-semibold text-[#F5F6FF]">
+                        {item.label}
+                      </span>
+                      <span
+                        className="font-mono text-xs"
+                        style={{ color: colors[idx % colors.length] }}
+                      >
+                        0{idx + 1}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="mt-8 space-y-4">
               <Link
                 href={SITE_CONFIG.resumePageUrl}
                 onClick={() => setMenuOpen(false)}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 bg-[#111111] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F2ED] transition-colors hover:bg-[#2F4BFF]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00E5FF] via-[#9B5CFF] to-[#FF4D7D] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#060711]"
               >
                 Open Public Resume
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <p className="text-center font-mono text-[11px] text-[#66645F]">
+              <p className="break-all text-center font-mono text-[11px] text-[#A2A7C8]">
                 {SITE_CONFIG.email}
               </p>
             </div>
